@@ -31,6 +31,13 @@ public class TFCRFixes {
     public static final String MODID = "tfcr_fixes";
 
     public TFCRFixes(IEventBus modEventBus) {
+        SimpleBoats.register(modEventBus);
+        if (ModList.get().isLoaded("tfc_real_world")) {
+            com.tfcr.tfcrfixes.arrival.FirstArrival.register(modEventBus);
+            if (FMLEnvironment.dist == Dist.CLIENT) {
+                com.tfcr.tfcrfixes.client.ArrivalScreen.register();
+            }
+        }
         if (FMLEnvironment.dist == Dist.CLIENT && ModList.get().isLoaded("fancymenu")) {
             FancyMenuCompat.blacklistDiagramScreen();
         }

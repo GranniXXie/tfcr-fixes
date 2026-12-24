@@ -78,6 +78,7 @@ public class TfcrEmiPlugin implements EmiPlugin {
 
     private static boolean isHiddenJunk(ItemStack stack) {
         var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return id.getNamespace().equals("woodencog") && id.getPath().endsWith("/unfinished");
+        return com.tfcr.tfcrfixes.SimpleBoats.retired(id)
+            || id.getNamespace().equals("woodencog") && id.getPath().endsWith("/unfinished");
     }
 }

@@ -1,0 +1,13 @@
+{
+  "tfcr.arrival.title": "选择出生城市",
+  "tfcr.arrival.help": "滚轮缩放，拖动地图。选点或搜索城市，确认后在附近安全地面降生。",
+  "tfcr.arrival.search": "搜索城市…",
+  "tfcr.arrival.once": "只能选择一次。城市表示地理位置，地图上没有预建城镇。",
+  "tfcr.arrival.destination": "出生地将设在 %s 附近，确认后不能重选。",
+  "tfcr.arrival.stay": "留在原地",
+  "tfcr.arrival.go": "确认出发",
+  "tfcr.arrival.searching": "正在寻找安全落脚点，请稍候。",
+  "tfcr.arrival.unavailable": "附近没有合适的落脚点。保留原出生地。",
+  "tfcr.arrival.done": "已抵达。个人重生点已更新，使用床后可更改。",
+  "tfcr.arrival.expired": "选择已结束，保留原出生地。"
+}

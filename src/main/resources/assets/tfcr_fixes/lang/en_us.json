@@ -1,0 +1,13 @@
+{
+  "tfcr.arrival.title": "Choose your starting city",
+  "tfcr.arrival.help": "Zoom, drag or search. Start on safe ground near a city.",
+  "tfcr.arrival.search": "Search cities…",
+  "tfcr.arrival.once": "One choice. Cities mark locations, not built settlements.",
+  "tfcr.arrival.destination": "Start near %s. This choice is final.",
+  "tfcr.arrival.stay": "Stay here",
+  "tfcr.arrival.go": "Set out",
+  "tfcr.arrival.searching": "Finding safe ground nearby…",
+  "tfcr.arrival.unavailable": "No suitable ground found. Your original spawn is unchanged.",
+  "tfcr.arrival.done": "You have arrived. Your personal spawn is set. Use a bed to change it.",
+  "tfcr.arrival.expired": "The choice has ended. Your starting point is unchanged."
+}

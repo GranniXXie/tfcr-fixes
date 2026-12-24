@@ -1,0 +1,13 @@
+{
+  "tfcr.arrival.title": "Elige tu ciudad de origen",
+  "tfcr.arrival.help": "Usa la rueda, arrastra o busca. Aparecerás cerca de la ciudad.",
+  "tfcr.arrival.search": "Buscar ciudad…",
+  "tfcr.arrival.once": "Solo una vez. Las ciudades son referencias geográficas.",
+  "tfcr.arrival.destination": "Aparecerás cerca de %s. La elección es definitiva.",
+  "tfcr.arrival.stay": "Quedarme aquí",
+  "tfcr.arrival.go": "Partir",
+  "tfcr.arrival.searching": "Buscando un lugar seguro…",
+  "tfcr.arrival.unavailable": "No se encontró un lugar seguro. Se mantiene tu punto de aparición.",
+  "tfcr.arrival.done": "Has llegado. Puedes cambiar tu nuevo punto de reaparición con una cama.",
+  "tfcr.arrival.expired": "La selección ha terminado. Tu punto de inicio sigue igual."
+}

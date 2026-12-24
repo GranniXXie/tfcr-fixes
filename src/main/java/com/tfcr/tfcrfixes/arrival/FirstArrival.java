@@ -177,44 +177,80 @@ public final class FirstArrival {
                     return;
                 }
                 ChunkAccess chunk = result.orElse(null);
-                BlockPos pos = chunk == null ? null : safeSpot(level, chunk, city.x(), city.z());
-                if (pos == null) {
+                Landing landing = chunk == null ? null : safeSpot(level, chunk, city.x(), city.z());
+                if (landing == null) {
                     queue.addLast(this);
                     return;
                 }
-                player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot(), 0);
+                BlockPos pos = landing.feet();
+                float yaw = landing.facing().toYRot();
+                player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, 0);
                 if (!player.blockPosition().equals(pos)) {
                     player.sendSystemMessage(Component.translatable("tfcr.arrival.unavailable"));
                     return;
                 }
                 player.setDeltaMovement(0, 0, 0);
                 player.fallDistance = 0;
-                player.setRespawnPosition(Level.OVERWORLD, pos, player.getYRot(), true, false);
+                player.setRespawnPosition(Level.OVERWORLD, pos, yaw, true, false);
                 player.sendSystemMessage(Component.translatable("tfcr.arrival.done"));
             }, level.getServer());
         }
     }
 
-    private static BlockPos safeSpot(ServerLevel level, ChunkAccess chunk, int tx, int tz) {
-        BlockPos best = null;
-        double nearest = Double.MAX_VALUE;
+    private record Landing(BlockPos feet, Direction facing) {}
+
+    // Never trigger an adjacent chunk load while testing a potential landing.
+    private static boolean clear(ChunkAccess chunk, BlockPos feet) {
+        return chunk.getBlockState(feet).isAir() && chunk.getBlockState(feet.above()).isAir();
+    }
+    private static boolean solid(ChunkAccess chunk, BlockPos pos) {
+        var state = chunk.getBlockState(pos);
+        return state.getFluidState().isEmpty() && state.isFaceSturdy(chunk, pos, Direction.UP)
+            && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES) && !state.hasBlockEntity()
+            && !state.is(Blocks.MAGMA_BLOCK) && !state.is(Blocks.CACTUS) && !state.is(Blocks.POWDER_SNOW)
+            && !state.is(Blocks.MANGROVE_ROOTS)
+            && !state.is(net.dries007.tfc.common.blocks.TFCBlocks.TREE_ROOTS.get());
+    }
+    private static Landing safeSpot(ServerLevel level, ChunkAccess chunk, int tx, int tz) {
+        Landing best = null;
+        double bestScore = Double.MAX_VALUE;
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
         for (int x = x0 + 1; x < x0 + 15; ++x) {
             for (int z = z0 + 1; z < z0 + 15; ++z) {
                 double d = (double)(x - tx) * (x - tx) + (double)(z - tz) * (z - tz);
-                if (d >= nearest) continue;
+                if (d >= bestScore) continue;
                 int y = chunk.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 var ground = new BlockPos(x, y, z);
                 if (y <= level.getMinBuildHeight() || y + 2 >= level.getMaxBuildHeight()
-                    || !level.getWorldBorder().isWithinBounds(ground) || level.getWorldBorder().getDistanceToBorder(x + .5, z + .5) < 1.0) continue;
-                var state = chunk.getBlockState(ground);
-                if (!state.getFluidState().isEmpty() || !state.isFaceSturdy(level, ground, Direction.UP)
-                    || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES) || state.is(Blocks.MAGMA_BLOCK)
-                    || state.is(Blocks.CACTUS) || state.is(Blocks.POWDER_SNOW) || state.hasBlockEntity()) continue;
+                    || !level.getWorldBorder().isWithinBounds(ground)
+                    || level.getWorldBorder().getDistanceToBorder(x + .5, z + .5) < 2.0) continue;
                 BlockPos feet = ground.above();
-                if (!chunk.getBlockState(feet).isAir() || !chunk.getBlockState(feet.above()).isAir()) continue;
-                nearest = d;
-                best = feet;
+                if (!solid(chunk, ground) || !clear(chunk, feet)) continue;
+                int exits = 0, longest = 0;
+                Direction facing = null;
+                for (Direction dir : Direction.Plane.HORIZONTAL) {
+                    BlockPos next = feet.relative(dir);
+                    if (!clear(chunk, next) || !solid(chunk, next.below())) continue;
+                    exits++;
+                    int distance = 1;
+                    while (distance < 5) {
+                        next = next.relative(dir);
+                        if ((next.getX() >> 4) != chunk.getPos().x || (next.getZ() >> 4) != chunk.getPos().z
+                            || !clear(chunk, next)) break;
+                        distance++;
+                    }
+                    if (distance > longest) {
+                        longest = distance;
+                        facing = dir;
+                    }
+                }
+                // Keep a dry first step. Prefer open terrain to spawning face-first into a trunk.
+                if (facing == null) continue;
+                double score = d + (4 - exits) * 16 + (5 - longest) * 8;
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = new Landing(feet, facing);
+                }
             }
         }
         return best;

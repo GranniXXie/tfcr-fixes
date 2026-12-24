@@ -36,6 +36,7 @@
     "ScrapingBlockModelNullGuardMixin",
     "ClientModLoaderWarningFilterMixin",
     "StarPlasmaThrottleMixin",
+    "BlissStarLayerMixin",
     "SolarBridgeMemoMixin",
     "KubeJSIdleWorldDepthMixin",
     "ThirstTemperatureCacheMixin",

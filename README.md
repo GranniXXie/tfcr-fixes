@@ -5,6 +5,17 @@ Defensive fix mod for the **TerraFirma: Rebirth** modpack (Minecraft 1.21.1, Neo
 Small, self-contained Mixins and event handlers that patch third-party mod issues
 affecting the pack. Everything is written for this pack's exact mod set.
 
+## 1.7.14 · diesel integration (common)
+
+- **Create Diesel Generators 1.3.16**: put the burner’s redstone input on the
+  same 0–1 scale as its valve. Leave the heat thresholds and tank drain intact.
+- **Simulated 1.3.3 + Portable Engine Liquid Fuel 2.0.0 + Aeronautical Diesel
+  1.2.1**: settle a full internal tank through the public burn-time API, not
+  reflective field access. Respect running engines and the adjacent cutoff.
+  This runs at the final return of `tick`, before the liquid addon's TAIL
+  injection. Recheck that order and other TAIL hooks on updates. Use with the
+  pack's fill-only KubeJS handler and fuel data; test both sides before rollout.
+
 ## 1.7.13 · 1.1 pack integration
 
 - **Animal Harness 0.2.0** (common): restrict initial and continuing draft eligibility to

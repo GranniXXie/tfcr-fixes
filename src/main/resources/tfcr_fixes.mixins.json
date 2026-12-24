@@ -21,7 +21,9 @@
     "NetworkRegistryReplayGuardMixin",
     "ArchitecturyReplaySendSkipMixin",
     "ReplayEntityDataMismatchGuardMixin",
-    "HarnessLivestockMixin"
+    "HarnessLivestockMixin",
+    "DieselBurnerSignalMixin",
+    "PortableEngineFuelMixin"
   ],
   "client": [
     "DynamicTextureNullGuardMixin",

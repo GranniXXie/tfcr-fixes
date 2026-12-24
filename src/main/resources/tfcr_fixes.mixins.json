@@ -41,6 +41,7 @@
     "KubeJSIdleWorldDepthMixin",
     "ThirstTemperatureCacheMixin",
     "PressParticleEmptyGuardMixin",
+    "ElectricalAliasesMixin",
     "JeilegacyTransferCleanupGuardMixin"
   ],
   "injectors": {

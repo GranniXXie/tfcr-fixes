@@ -2,7 +2,11 @@ package com.tfcr.tfcrfixes.client;
 
 import com.tfcr.tfcrfixes.arrival.ArrivalCities;
 import com.tfcr.tfcrfixes.arrival.FirstArrival;
+import java.text.Collator;
+import java.text.Normalizer;
 import java.util.Comparator;
+import java.util.HashMap;
+import net.yazloysasha.tfcrealworld.util.geography.GeographyManager;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
@@ -70,11 +74,22 @@ public final class ArrivalScreen extends Screen {
         double sx = TFCRealWorldConfig.HORIZONTAL_SCALE.get() * 2.0;
         double sz = TFCRealWorldConfig.VERTICAL_SCALE.get() * 2.0;
         if (cities == null) {
-            cities = ArrivalCities.active().stream().map(c -> {
+            var active = ArrivalCities.active();
+            var names = new HashMap<String, Integer>();
+            active.forEach(c -> names.merge(c.node().getTitle(lang), 1, Integer::sum));
+            var collation = Collator.getInstance(Locale.forLanguageTag(lang.replace('_', '-')));
+            cities = active.stream().map(c -> {
                 String name = c.node().getTitle(lang);
-                String words = (name + " " + c.node().getTitle("en_us") + " " + c.node().slug()).toLowerCase(Locale.ROOT);
-                return new Point(c.id(), name, words, .5 + c.x() / sx, .5 + c.z() / sz, c.node().capital());
-            }).sorted(Comparator.comparing(Point::title)).toList();
+                String parent = c.node().parentRef();
+                var region = parent == null ? null : GeographyManager.get(parent);
+                String area = region == null ? "" : region.getTitle(lang);
+                // In Chinese, for example, there are three different places named 乔治敦.
+                boolean ambiguous = names.get(name) > 1 || name.length() == 1;
+                String title = ambiguous && !area.isBlank() ? name + " · " + area : name;
+                String words = name + " " + c.node().getTitle("en_us") + " " + c.node().slug();
+                if (ambiguous) words += " " + area;
+                return new Point(c.id(), title, searchKey(words), .5 + c.x() / sx, .5 + c.z() / sz, c.node().capital());
+            }).sorted(Comparator.comparing(Point::title, collation).thenComparing(Point::ref)).toList();
         }
         search = addRenderableWidget(new EditBox(font, listLeft + 1, top + 1, side - 2, 16, label("search")));
         search.setHint(label("search"));
@@ -97,9 +112,14 @@ public final class ArrivalScreen extends Screen {
             .bounds(listLeft - 26, controls, 20, 20).build());
         clampPan();
     }
+    private static String searchKey(String value) {
+        // Permit an unaccented search (e.g. Sao Paulo) without changing display names.
+        return Normalizer.normalize(value.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+            .replaceAll("\\p{M}+", "").replace('_', ' ');
+    }
     private void filter(String value) {
         query = value;
-        String needle = value.strip().toLowerCase(Locale.ROOT);
+        String needle = searchKey(value.strip());
         visible = cities.stream().filter(p -> p.search().contains(needle)).toList();
         if (choice != null && !visible.contains(choice)) choice = null;
         scroll = 0;
@@ -190,7 +210,9 @@ public final class ArrivalScreen extends Screen {
         g.fill(left - 6, top - 36, edge + 6, top + mapH + 45, 0xfa102230);
         g.renderOutline(left - 6, top - 36, edge - left + 12, mapH + 81, 0xff526978);
         g.drawString(font, title, left, top - 29, GOLD);
-        g.drawString(font, Integer.toString(visible.size()) + " / " + cities.size(), edge - font.width(visible.size() + " / " + cities.size()), top - 29, WHITE);
+        String count = visible.size() + " / " + cities.size();
+        int countX = left + font.width(title) + 12;
+        if (countX + font.width(count) <= edge) g.drawString(font, count, countX, top - 29, WHITE);
         g.drawString(font, font.plainSubstrByWidth(label("help").getString(), edge - left), left, top - 15, 0xffbed2d9);
         g.enableScissor(left, top, left + mapW, top + mapH);
         var map = GeographyMapTexture.getOrCreate();

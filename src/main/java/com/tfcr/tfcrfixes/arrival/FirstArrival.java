@@ -189,6 +189,9 @@ public final class FirstArrival {
                     player.sendSystemMessage(Component.translatable("tfcr.arrival.unavailable"));
                     return;
                 }
+                // A chunk future can finish after the connection's tick. As for a
+                // dimension transition, use the accepted position for the next move.
+                player.connection.resetPosition();
                 player.setDeltaMovement(0, 0, 0);
                 player.fallDistance = 0;
                 player.setRespawnPosition(Level.OVERWORLD, pos, yaw, true, false);

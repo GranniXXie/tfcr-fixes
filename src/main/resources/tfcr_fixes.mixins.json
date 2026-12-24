@@ -32,6 +32,7 @@
     "PortableEngineFuelMixin"
   ],
   "client": [
+    "CopycatsEmiMixin",
     "DynamicTextureNullGuardMixin",
     "ScrapingBlockModelNullGuardMixin",
     "ClientModLoaderWarningFilterMixin",

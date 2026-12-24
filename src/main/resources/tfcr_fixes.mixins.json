@@ -4,6 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
+    "CellarLoadMixin",
+    "CellarSaveEventMixin",
+    "CellarFlushMixin",
     "ContainerIngredientMixin",
     "WildSpeciesMixin",
     "CaneSlowdownMixin",

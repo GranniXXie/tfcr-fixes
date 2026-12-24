@@ -58,6 +58,15 @@ affecting the pack. Everything is written for this pack's exact mod set.
   and TFC wooden bookshelves power the enchanting table via TFC's own per-book scaling
   (each stored book +0.5, a full shelf = 3.0 power)
 
+- **Pack mod integration (1.7.13–1.7.16)** — Animal Harness teams require familiar
+  TFC livestock; CDG burner signal scaling and Simulated portable-engine liquid
+  fuel settlement; idle KubeJS highlight depth-copy skip (client); SableFinder
+  management packets require command level 3 and Freeze Staff requires level 2
+- **Replay guards cleanup (1.7.16)** — removed the invalid interface-targeted
+  KubeJSNetSendGuardMixin that failed Mixin validation on every startup; the
+  datapack sync, NetworkRegistry, Architectury and entity-data replay guards
+  remain active
+
 ## Client-side fixes
 
 - **Aeronautics DynamicTexture null guard** — client crash fix for null pixel uploads

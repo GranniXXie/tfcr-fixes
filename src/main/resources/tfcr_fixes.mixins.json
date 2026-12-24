@@ -16,7 +16,6 @@
     "CreateFluidPipeTempGuardMixin",
     "InstantTemperatureMemoMixin",
     "SableEntityQueryAabbGuardMixin",
-    "KubeJSNetSendGuardMixin",
     "KubeJSReplayDatapackSyncMixin",
     "NetworkRegistryReplayGuardMixin",
     "ArchitecturyReplaySendSkipMixin",

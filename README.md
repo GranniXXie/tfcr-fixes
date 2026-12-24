@@ -5,6 +5,20 @@ Defensive fix mod for the **TerraFirma: Rebirth** modpack (Minecraft 1.21.1, Neo
 Small, self-contained Mixins and event handlers that patch third-party mod issues
 affecting the pack. Everything is written for this pack's exact mod set.
 
+## 1.7.15 · contraption administration (common, enforced by the server)
+
+- **SableFinder 1.3.11**: require the command's permission level (3) for all
+  six client-to-server actions, including reads. Keep the bidirectional
+  version check and server-to-client replies untouched. The suggestion TTL
+  is not a search cooldown or an access control.
+- **Freeze Staff 1.0.4**: require level 2, as for `/freezestaff`, before using
+  a staff, including existing or transferred items. The pack also removes
+  crafting, turns off both cascade options and supplies the permission text.
+- Separate required Mixin config for these guards: optional targets may be
+  absent; changes in the six registrations or item method must not silently
+  disable the checks. Re-audit on upgrades. Test non-ops, levels 2/3 and
+  demotion with a screen open on a disposable server before deployment.
+
 ## 1.7.14 · diesel integration (common)
 
 - **Create Diesel Generators 1.3.16**: put the burner’s redstone input on the

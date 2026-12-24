@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.tfcr.tfcrfixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": [
+    "SableFinderPermissionMixin",
+    "FreezeStaffPermissionMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

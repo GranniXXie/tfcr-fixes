@@ -12,6 +12,7 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 dependencies {
+    compileOnly files("libs/firmalifehardcore-neoforge-0.3.4-beta-tfc4.2.16-fix.jar")
     // Compile-only references for mixins that target these mods' classes.
     compileOnly files("libs/ColdSweat-2.4.5.jar")
     compileOnly files("libs/tfc_coldsweat-2.1.3.jar")

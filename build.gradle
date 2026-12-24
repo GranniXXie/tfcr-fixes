@@ -23,8 +23,8 @@ dependencies {
     compileOnly files("libs/sable-neoforge-1.21.1-2.0.7.jar")
     compileOnly files("libs/sable-companion-common-1.21.1-1.6.0.jar")
     compileOnly files("libs/architectury-13.0.11-neoforge.jar")
-    // NOTE: TFC / cosmonautics are targeted by string-based @Mixin(targets=...) only.
-    // Their jars must NOT be put on the compile classpath: cosmonautics' shaded orekit
+    compileOnly files("libs/create-animal-harness-0.2.0.jar")
+    // Keep Cosmonautics off the compile classpath (string targets only). Its shaded orekit
     // registers a javac plugin (META-INF/services) whose class is not present, which
     // crashes javac with a ServiceConfigurationError.
 }

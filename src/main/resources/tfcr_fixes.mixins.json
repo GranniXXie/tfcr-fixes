@@ -20,7 +20,8 @@
     "KubeJSReplayDatapackSyncMixin",
     "NetworkRegistryReplayGuardMixin",
     "ArchitecturyReplaySendSkipMixin",
-    "ReplayEntityDataMismatchGuardMixin"
+    "ReplayEntityDataMismatchGuardMixin",
+    "HarnessLivestockMixin"
   ],
   "client": [
     "DynamicTextureNullGuardMixin",
@@ -28,6 +29,7 @@
     "ClientModLoaderWarningFilterMixin",
     "StarPlasmaThrottleMixin",
     "SolarBridgeMemoMixin",
+    "KubeJSIdleWorldDepthMixin",
     "ThirstTemperatureCacheMixin",
     "PressParticleEmptyGuardMixin"
   ],

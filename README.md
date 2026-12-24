@@ -5,6 +5,15 @@ Defensive fix mod for the **TerraFirma: Rebirth** modpack (Minecraft 1.21.1, Neo
 Small, self-contained Mixins and event handlers that patch third-party mod issues
 affecting the pack. Everything is written for this pack's exact mod set.
 
+## 1.7.13 · 1.1 pack integration
+
+- **Animal Harness 0.2.0** (common): restrict initial and continuing draft eligibility to
+  adult TFC livestock with at least 30% familiarity. Equines must be tamed and have
+  an owner; the original attachment check still matches the owner's UUID. The pack
+  supplies the six-species tag separately. This does not lock driving to one player.
+- **KubeJS build.381** (client): skip only the world depth clear/copy after an idle
+  frame's entity pass. Input clears, GUI depth, active frames and reloads stay intact.
+
 ## Server-side fixes
 
 - **Cold Sweat climate guard** — stops tfc_coldsweat's climate modifier from feeding
@@ -35,15 +44,16 @@ affecting the pack. Everything is written for this pack's exact mod set.
 - **TFC Pot / Barrel "?" buttons** — clicking the recipe button in TFC's pot and
   barrel GUIs now opens the matching EMI recipe category
 - **EMI housekeeping plugin** — hides woodencog's unfinished placeholder items and
-  other non-survival clutter from EMI
+  keeps TFC food fresh in search results
 
 ## Building
 
-Requires JDK 21. Dependency jars (TFC, Create, Cold Sweat, Cosmonautics, EMI,
-FancyMenu, Firmalife, tfc_coldsweat) go in `libs/` (not committed).
+Requires JDK 21. Place the exact compile-only files listed in `build.gradle`
+(including Create Animal Harness 0.2.0) in `libs/` locally. Do not add Cosmonautics
+or commit jars. Use an installed Gradle 9.6.0 when the wrapper jar is absent.
 
 ```
-gradlew build
+gradle clean build
 ```
 
 Original code by the TFCR Team. License: MIT (see LICENSE).

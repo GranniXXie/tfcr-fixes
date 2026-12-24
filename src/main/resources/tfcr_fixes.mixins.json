@@ -32,7 +32,8 @@
     "SolarBridgeMemoMixin",
     "KubeJSIdleWorldDepthMixin",
     "ThirstTemperatureCacheMixin",
-    "PressParticleEmptyGuardMixin"
+    "PressParticleEmptyGuardMixin",
+    "JeilegacyTransferCleanupGuardMixin"
   ],
   "injectors": {
     "defaultRequire": 1

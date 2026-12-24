@@ -1,0 +1,9 @@
+# 1.8.6 — Untamed Wilds CE in TerraFirmaCraft
+
+Build as for [1.8.5](NOTES-1.8.5.md), adding UntamedWilds-CE-1.2.jar to libs/ at compile time. Tested with TFC 4.2.16 and TFC Real World 4.2.3. The mixin targets the optional ComplexMob class.
+
+Untamed Wilds already requests animals in TFC terrain. All 125 registered TFC biomes lacked its category tags in the tested pack. For the eight selected mammals the default species lookup consequently returned 99 and discarded the candidate. The fallback runs only after this failure, in Overworld TFC biome chunks during CHUNK_GENERATION. It uses the available chunk climate, ground, elevation, landform and forest density to pass a representative habitat to the existing species selector. The native variant weights, density checks, spawn pools and pack logic remain in charge. No biome is replaced or retagged. No additional spawn attempts or forced loads are introduced.
+
+Scope is bear, boar, bison, big cat, camel, hippo, rhino and wildebeest. Water animals and small creatures need separate habitat rules. Existing entities and all spawns by egg, command, breeding, and regular natural spawning are untouched. If another data pack supplies any matching species, its original result wins.
+
+On two clones of the same save, five destinations produced 5,937 completed chunks per clone. The unmodified selector left zero Untamed Wilds animals in the saved entity regions. The fallback left seven bison, five boars and five big cats, confirmed in saved entity IDs and on the integrated server. A separate off-world check created test entities without adding them to the level and exercised variant selection on temperate and subzero ground. Regular NATURAL calls did not start accepting missing categories. This is a limited sample, not a distribution estimate. Check again before changing the spawn config, injected feature list or upstream species tables.

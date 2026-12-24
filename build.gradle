@@ -12,6 +12,7 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 dependencies {
+    compileOnly files("libs/UntamedWilds-CE-1.2.jar")
     compileOnly files("libs/copycats-3.0.11+mc.1.21.1-neoforge.jar")
     compileOnly files("libs/TFC-Real-World-NeoForge-1.21.1-4.2.3.jar")
     compileOnly files("libs/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar")

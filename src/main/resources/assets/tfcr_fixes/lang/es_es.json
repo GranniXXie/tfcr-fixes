@@ -9,5 +9,6 @@
   "tfcr.arrival.searching": "Buscando un lugar seguro…",
   "tfcr.arrival.unavailable": "No se encontró un lugar seguro. Se mantiene tu punto de aparición.",
   "tfcr.arrival.done": "Has llegado. Puedes cambiar tu nuevo punto de reaparición con una cama.",
-  "tfcr.arrival.expired": "La selección ha terminado. Tu punto de inicio sigue igual."
+  "tfcr.arrival.expired": "La selección ha terminado. Tu punto de inicio sigue igual.",
+  "tfcr.tavern.cannot_rotate": "No puedes girar una pieza del tonel. Pon el grifo en el centro de la cara frontal."
 }

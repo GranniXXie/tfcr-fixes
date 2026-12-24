@@ -32,6 +32,9 @@ public class TFCRFixes {
 
     public TFCRFixes(IEventBus modEventBus) {
         SimpleBoats.register(modEventBus);
+        if (ModList.get().isLoaded("kaleidoscope_tavern") && ModList.get().isLoaded("immersiveengineering")) {
+            TavernBarrelGuard.register();
+        }
         if (ModList.get().isLoaded("tfc_real_world")) {
             com.tfcr.tfcrfixes.arrival.FirstArrival.register(modEventBus);
             if (FMLEnvironment.dist == Dist.CLIENT) {

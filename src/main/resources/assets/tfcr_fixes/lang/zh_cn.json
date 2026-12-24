@@ -9,5 +9,6 @@
   "tfcr.arrival.searching": "正在寻找安全落脚点，请稍候。",
   "tfcr.arrival.unavailable": "附近没有合适的落脚点。保留原出生地。",
   "tfcr.arrival.done": "已抵达。个人重生点已更新，使用床后可更改。",
-  "tfcr.arrival.expired": "选择已结束，保留原出生地。"
+  "tfcr.arrival.expired": "选择已结束，保留原出生地。",
+  "tfcr.tavern.cannot_rotate": "酿酒桶不能单独旋转一格。请在正面中层的中心安装龙头。"
 }

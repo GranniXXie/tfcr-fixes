@@ -9,5 +9,6 @@
   "tfcr.arrival.searching": "Finding safe ground nearby…",
   "tfcr.arrival.unavailable": "No suitable ground found. Your original spawn is unchanged.",
   "tfcr.arrival.done": "You have arrived. Your personal spawn is set. Use a bed to change it.",
-  "tfcr.arrival.expired": "The choice has ended. Your starting point is unchanged."
+  "tfcr.arrival.expired": "The choice has ended. Your starting point is unchanged.",
+  "tfcr.tavern.cannot_rotate": "A barrel cannot turn one block at a time. Fit the tap in the middle of its front face."
 }

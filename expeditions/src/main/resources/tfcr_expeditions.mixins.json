@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tfcr.expeditions.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "QuestChaptersMixin",
+    "ColdStoreMixin",
+    "ColdStoreDetectorMixin",
+    "GlacialTemperatureMixin"
+  ],
+  "client": [
+    "GlacialDistanceMixin",
+    "IceToggleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

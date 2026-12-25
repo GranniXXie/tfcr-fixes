@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather_helmet",
+    "minecraft:leather_chestplate",
+    "minecraft:leather_leggings",
+    "minecraft:leather_boots",
+    "cold_sweat:goat_fur_helmet",
+    "cold_sweat:goat_fur_chestplate",
+    "cold_sweat:goat_fur_leggings",
+    "cold_sweat:goat_fur_boots",
+    "cold_sweat:chameleon_helmet",
+    "cold_sweat:chameleon_chestplate",
+    "cold_sweat:chameleon_leggings",
+    "cold_sweat:chameleon_boots",
+    "tfc_coldsweat:wool_helmet",
+    "tfc_coldsweat:wool_chestplate",
+    "tfc_coldsweat:wool_leggings"
+  ]
+}

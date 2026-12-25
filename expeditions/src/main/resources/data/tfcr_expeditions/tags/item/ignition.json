@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:firestarter",
+    "tfc:flint_and_pyrite",
+    "minecraft:flint_and_steel"
+  ]
+}

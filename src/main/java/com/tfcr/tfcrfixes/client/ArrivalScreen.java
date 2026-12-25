@@ -23,7 +23,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.yazloysasha.tfcrealworld.client.GeographyMapTexture;
 import net.yazloysasha.tfcrealworld.config.TFCRealWorldConfig;
 
-public final class ArrivalScreen extends Screen {
+public final class ArrivalScreen extends Screen implements ReadWithoutToasts {
     private static boolean pending;
     private static final int ROW = 14;
     private static final int GOLD = 0xffffd581;

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:firepit",
+    "tfc:grill",
+    "tfc:pot",
+    "minecraft:campfire"
+  ]
+}

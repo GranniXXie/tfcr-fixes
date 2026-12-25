@@ -17,9 +17,11 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import org.jetbrains.annotations.Nullable;
 
-/** Map one failed UW terrestrial species lookup to an existing habitat. No changes to biome tags or spawn pools. */
+/** Restrict the optional world-generation fallback to distinct warm-climate animals.
+ * Existing animals, vanilla spawns, breeding, buckets and spawn eggs retain upstream rules.
+ */
 public final class WildClimate {
-    private static final Set<String> SUPPORTED = Set.of("boar", "bear", "bison", "rhino", "big_cat", "hippo", "camel", "wildebeest");
+    private static final Set<String> SUPPORTED = Set.of("rhino", "hippo", "monitor", "large_snake");
 
     private WildClimate() {}
 
@@ -40,9 +42,32 @@ public final class WildClimate {
         var forest = data.getForestType();
         ResourceKey<Biome> habitat = choose(landform, data.getAverageSeaLevelTemp(pos), data.getAverageRainfall(pos),
                 forest.getDensity(), forest.isSavanna(), pos.getY() - region.getSeaLevel());
-        if (id.getPath().equals("hippo") && habitat != Biomes.SWAMP) return null;
-        if (id.getPath().equals("camel") && habitat != Biomes.DESERT) return null;
-        return habitat;
+        if (habitat == null) return null;
+        return switch (id.getPath()) {
+            case "rhino" -> habitat == Biomes.SAVANNA || habitat == Biomes.JUNGLE ? habitat : null;
+            case "hippo" -> habitat == Biomes.SWAMP && hasFreshWater(chunk, pos) ? habitat : null;
+            case "monitor" -> habitat == Biomes.SAVANNA || habitat == Biomes.DESERT
+                    || habitat == Biomes.JUNGLE || habitat == Biomes.SWAMP ? habitat : null;
+            case "large_snake" -> habitat == Biomes.JUNGLE || habitat == Biomes.SWAMP ? habitat : null;
+            default -> null;
+        };
+    }
+
+    // Only read the generating chunk. An inland wet biome is not enough for a hippopotamus.
+    private static boolean hasFreshWater(ChunkAccess chunk, BlockPos center) {
+        var at = new BlockPos.MutableBlockPos();
+        int minX = chunk.getPos().getMinBlockX(), minZ = chunk.getPos().getMinBlockZ();
+        for (int x = Math.max(center.getX() - 7, minX); x <= Math.min(center.getX() + 7, minX + 15); x++) {
+            for (int z = Math.max(center.getZ() - 7, minZ); z <= Math.min(center.getZ() + 7, minZ + 15); z++) {
+                for (int y = center.getY(); y >= center.getY() - 3; y--) {
+                    var fluid = chunk.getFluidState(at.set(x, y, z));
+                    if (fluid.isEmpty()) continue;
+                    if (fluid.is(net.minecraft.world.level.material.Fluids.WATER)
+                            || BuiltInRegistries.FLUID.getKey(fluid.getType()).toString().equals("tfc:river_water")) return true;
+                }
+            }
+        }
+        return false;
     }
 
     @Nullable

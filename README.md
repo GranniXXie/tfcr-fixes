@@ -5,6 +5,12 @@ Defensive fix mod for the **TerraFirma: Rebirth** modpack (Minecraft 1.21.1, Neo
 Small, self-contained Mixins and event handlers that patch third-party mod issues
 affecting the pack. Everything is written for this pack's exact mod set.
 
+## 1.8.13 · TFCR2 1.1.0
+
+[Build and integration notes](NOTES-1.8.13.md) · [Field Notes](field-notes/README.md) · [Expeditions](expeditions/README.md)
+
+Build the three projects with JDK 21. The pack supplies their quests, translations, profiles, tags and recipes. Older release notes below describe earlier snapshots.
+
 ## 1.7.15 · contraption administration (common, enforced by the server)
 
 - **SableFinder 1.3.11**: require the command's permission level (3) for all

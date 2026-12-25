@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "record": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "record"
+    ]
+  ]
+}

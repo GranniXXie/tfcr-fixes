@@ -12,6 +12,11 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 dependencies {
+    compileOnly files("libs/ponder-neoforge-1.0.82+mc1.21.1.jar")
+    compileOnly files("libs/roxy-1.21.1-NeoForge-0.4.2.1.jar")
+    compileOnly files("libs/EclipticSeasons-1.21.1-neoforge-0.15.6.2.jar")
+    compileOnly files("libs/EclipticSeasons-VoxyCompact-1.21.1-neoforge-0.2.14-alpha-v3-2.jar")
+    compileOnly files("libs/ImmersiveEngineering-1.21.1-12.4.2-194.jar")
     compileOnly files("libs/UntamedWilds-CE-1.2.jar")
     compileOnly files("libs/copycats-3.0.11+mc.1.21.1-neoforge.jar")
     compileOnly files("libs/TFC-Real-World-NeoForge-1.21.1-4.2.3.jar")
@@ -26,12 +31,16 @@ dependencies {
     compileOnly files("libs/emi-1.1.24+1.21.1+neoforge.jar")
     compileOnly files("libs/jei-1.21.1-neoforge-19.76.1.484.jar")
     compileOnly files("libs/kubejs-neoforge-2101.7.2-build.381.jar")
+    compileOnly files("libs/rhino-2101.2.8-build.91.jar")
+    compileOnly files("libs/moonlight-1.21-2.29.4-neoforge.jar")
     compileOnly files("libs/sable-neoforge-1.21.1-2.0.7.jar")
     compileOnly files("libs/sable-companion-common-1.21.1-1.6.0.jar")
     compileOnly files("libs/architectury-13.0.11-neoforge.jar")
     compileOnly files("libs/create-animal-harness-0.2.0.jar")
+    compileOnly files("libs/tfc_eratosthenes-NeoForge-1.21.1-4.0.1.jar")
     compileOnly files("libs/portable_engine_liquid_fuel-2.0.0-neoforge-1.21.1.jar")
     compileOnly files("libs/aeronautical_diesel-1.2.1.jar")
+    compileOnly files("libs/kaleidoscopecookery-1.7.0-neoforge-mc1.21.1.jar")
     // Keep Cosmonautics off the compile classpath (string targets only). Its shaded orekit
     // registers a javac plugin (META-INF/services) whose class is not present, which
     // crashes javac with a ServiceConfigurationError.
@@ -70,3 +79,24 @@ tasks.withType(ProcessResources).configureEach {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// Run the small deterministic checks without adding a test framework to the mod.
+def mathClasses = tasks.register('compilePackMath', JavaCompile) {
+    dependsOn tasks.named('classes')
+    source fileTree('src/check/java')
+    classpath = sourceSets.main.output + sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('check-classes')
+    options.compilerArgs += ['-proc:none']
+}
+def mathCheck = tasks.register('packMath', JavaExec) {
+    dependsOn mathClasses
+    mainClass = 'com.tfcr.tfcrfixes.PackMath'
+    classpath = files(mathClasses) + sourceSets.main.output + sourceSets.main.compileClasspath
+    maxHeapSize = '128m'
+}
+tasks.named('check') { dependsOn mathCheck }

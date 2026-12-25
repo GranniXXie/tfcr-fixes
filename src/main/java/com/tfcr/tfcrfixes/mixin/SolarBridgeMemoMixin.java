@@ -7,6 +7,7 @@ import net.dries007.tfc.util.climate.Climate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import java.lang.ref.WeakReference;
 import net.minecraft.world.level.LevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -30,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(targets = "net.dries007.tfc.client.overworld.ClientSolarCalculatorBridge", remap = false)
 public abstract class SolarBridgeMemoMixin {
     // ---- getDayTime(LevelAccessor) cache ----
-    private static LevelAccessor tfcr_fixes$dtLevel;
+    private static WeakReference<LevelAccessor> tfcr_fixes$dtLevel;
     private static int tfcr_fixes$dtZ;
     private static float tfcr_fixes$dtScale;
     private static float tfcr_fixes$dtYear;
@@ -40,7 +41,7 @@ public abstract class SolarBridgeMemoMixin {
     private static boolean tfcr_fixes$dtValid;
 
     // ---- getSunPosition(Level, BlockPos) cache ----
-    private static Level tfcr_fixes$spLevel;
+    private static WeakReference<Level> tfcr_fixes$spLevel;
     private static int tfcr_fixes$spZ;
     private static float tfcr_fixes$spScale;
     private static float tfcr_fixes$spYear;
@@ -60,7 +61,7 @@ public abstract class SolarBridgeMemoMixin {
         float yr = Calendars.CLIENT.getCalendarFractionOfYear();
         float df = Calendars.CLIENT.getCalendarFractionOfDay();
         long wt = level.getLevelData().getDayTime();
-        if (tfcr_fixes$dtValid && tfcr_fixes$dtLevel == level && tfcr_fixes$dtZ == z
+        if (tfcr_fixes$dtValid && tfcr_fixes$dtLevel != null && tfcr_fixes$dtLevel.refersTo(level) && tfcr_fixes$dtZ == z
             && tfcr_fixes$dtScale == scale && tfcr_fixes$dtYear == yr && tfcr_fixes$dtDayFrac == df
             && tfcr_fixes$dtWorldTime == wt) {
             cir.setReturnValue(tfcr_fixes$dtResult);
@@ -74,7 +75,7 @@ public abstract class SolarBridgeMemoMixin {
             tfcr_fixes$dtValid = false;
             return;
         }
-        tfcr_fixes$dtLevel = level;
+        if (tfcr_fixes$dtLevel == null || !tfcr_fixes$dtLevel.refersTo(level)) tfcr_fixes$dtLevel = new WeakReference<>(level);
         tfcr_fixes$dtZ = player.blockPosition().getZ();
         tfcr_fixes$dtScale = Climate.get((Level) level).hemisphereScale();
         tfcr_fixes$dtYear = Calendars.CLIENT.getCalendarFractionOfYear();
@@ -90,7 +91,7 @@ public abstract class SolarBridgeMemoMixin {
         float scale = Climate.get(level).hemisphereScale();
         float yr = Calendars.CLIENT.getCalendarFractionOfYear();
         float df = Calendars.CLIENT.getCalendarFractionOfDay();
-        if (tfcr_fixes$spValid && tfcr_fixes$spLevel == level && tfcr_fixes$spZ == z
+        if (tfcr_fixes$spValid && tfcr_fixes$spLevel != null && tfcr_fixes$spLevel.refersTo(level) && tfcr_fixes$spZ == z
             && tfcr_fixes$spScale == scale && tfcr_fixes$spYear == yr && tfcr_fixes$spDayFrac == df) {
             cir.setReturnValue(tfcr_fixes$spResult);
         }
@@ -98,7 +99,7 @@ public abstract class SolarBridgeMemoMixin {
 
     @Inject(method = "getSunPosition", at = @At("RETURN"))
     private static void tfcr_fixes$getSunPositionReturn(Level level, BlockPos pos, CallbackInfoReturnable<SkyPos> cir) {
-        tfcr_fixes$spLevel = level;
+        if (tfcr_fixes$spLevel == null || !tfcr_fixes$spLevel.refersTo(level)) tfcr_fixes$spLevel = new WeakReference<>(level);
         tfcr_fixes$spZ = pos.getZ();
         tfcr_fixes$spScale = Climate.get(level).hemisphereScale();
         tfcr_fixes$spYear = Calendars.CLIENT.getCalendarFractionOfYear();

@@ -2,11 +2,11 @@ package com.tfcr.expeditions;
 
 import net.minecraft.server.MinecraftServer;
 
-/** Both files stay on disk. FTB indexes, saves and sends only the world's itinerary. */
+/** Filter the Ice Age chapter and ignore the retired survey file on upgraded clients. */
 public final class ChapterSet {
     public static boolean include(MinecraftServer server, String filename) {
         return switch (filename) {
-            case "tfcr_yakutsk.snbt" -> !IceAge.active(server) && Survey.site(server) != null;
+            case "tfcr_yakutsk.snbt" -> false;
             case "tfcr_winter.snbt" -> IceAge.active(server);
             default -> true;
         };

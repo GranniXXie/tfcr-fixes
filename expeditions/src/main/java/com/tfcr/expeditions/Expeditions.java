@@ -84,7 +84,7 @@ public final class Expeditions {
     private static void tick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         if (IceAge.active(p.server)) Winter.observe(p, false);
-        else Survey.observe(p, false);
+        else Survey.visit(p);
     }
 
     private static final class Logbook extends Item {
@@ -92,7 +92,12 @@ public final class Expeditions {
         @Override public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
             if (player instanceof ServerPlayer p && !p.getCooldowns().isOnCooldown(this)) {
                 p.getCooldowns().addCooldown(this, 8);
-                CompoundTag view = IceAge.active(p.server) ? Winter.observe(p, true) : Survey.observe(p, true);
+                if (!IceAge.active(p.server)) {
+                    var pos = p.blockPosition();
+                    p.displayClientMessage(text("here", pos.getX(), pos.getY(), pos.getZ()), true);
+                    return InteractionResultHolder.success(player.getItemInHand(hand));
+                }
+                CompoundTag view = Winter.observe(p, true);
                 if (view != null) PacketDistributor.sendToPlayer(p, new Page(view));
             }
             return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), world.isClientSide);

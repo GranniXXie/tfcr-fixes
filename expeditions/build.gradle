@@ -4,11 +4,11 @@ plugins {
 }
 
 group = 'com.tfcr'
-version = '1.0.0'
+version = '1.0.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 dependencies {
-    compileOnly files('../build/libs/tfcr-fixes-1.8.13.jar')
+    compileOnly files('../build/libs/tfcr-fixes-1.8.14.jar')
     compileOnly files('../libs/TFC-Real-World-NeoForge-1.21.1-4.2.3.jar')
     compileOnly files('../libs/firmalifehardcore-neoforge-0.3.4-beta-tfc4.2.16-fix.jar')
     compileOnly files('../libs/Firmalife-NeoForge-1.21.1-3.0.16.jar')

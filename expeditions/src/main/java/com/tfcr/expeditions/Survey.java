@@ -2,6 +2,7 @@ package com.tfcr.expeditions;
 
 import com.tfcr.tfcrfixes.arrival.ArrivalCities;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
 import net.dries007.tfc.util.calendar.Calendars;
 import net.dries007.tfc.util.calendar.ICalendar;
@@ -13,23 +14,26 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import static com.tfcr.expeditions.Expeditions.text;
 
-/** The itinerary belongs to this player in this save. The physical log holds no progress. */
+/** A single personal arrival challenge, plus shared helpers for the Ice Age log. */
 final class Survey {
-    static final String KEY = "tfcr_expeditions.yakutsk_v1";
-    static final String[] MILESTONES = {"dispatch", "basin", "reading", "watch", "morning", "home"};
-    static final int MIN_TRIP = 2000, REGION = 224, HOME = 96, COLD = -10, WATCH = 60;
-    private static final Map<MinecraftServer, BlockPos> SITES = new WeakHashMap<>();
-    private static final Map<ServerPlayer, Integer> STREAK = new WeakHashMap<>();
+    static final int REGION = 224;
+    private static final Map<MinecraftServer, Optional<BlockPos>> SITES = new WeakHashMap<>();
 
     static BlockPos site(MinecraftServer server) {
-        return SITES.computeIfAbsent(server, s -> {
-            for (var city : ArrivalCities.active()) {
-                if (city.id().endsWith(":yakutsk")) return new BlockPos(city.x(), 0, city.z());
-            }
-            return null;
-        });
+        return SITES.computeIfAbsent(server, s -> ArrivalCities.active().stream()
+                .filter(city -> city.id().endsWith(":yakutsk"))
+                .findFirst().map(city -> new BlockPos(city.x(), 0, city.z()))).orElse(null);
+    }
+
+    static void visit(ServerPlayer p) {
+        if (!inPlay(p)) return;
+        BlockPos town = site(p.server);
+        if (town == null || range(p.blockPosition(), town) > REGION) return;
+        var goal = p.server.getAdvancements().get(Expeditions.id("yakutsk/visit"));
+        if (goal != null && !p.getAdvancements().getOrStartProgress(goal).isDone() && ground(p)) {
+            p.getAdvancements().award(goal, "record");
+        }
     }
 
     static boolean inPlay(ServerPlayer p) {
@@ -83,107 +87,4 @@ final class Survey {
     static boolean outdoors(ServerPlayer p) {
         return ground(p) && p.level().canSeeSky(p.blockPosition().above());
     }
-
-    // The client can only open a readout. Stages and conditions are computed here.
-    static CompoundTag observe(ServerPlayer p, boolean opened) {
-        if (!inPlay(p)) {
-            STREAK.remove(p);
-            if (opened) p.displayClientMessage(text("survival"), true);
-            return null;
-        }
-        var record = record(p, KEY);
-        int stage = record.getInt("stage");
-        if (!opened && (stage < 1 || stage > 5 || !hasLog(p))) {
-            STREAK.remove(p);
-            return null;
-        }
-        var site = site(p.server);
-        if (site == null) {
-            if (opened) p.displayClientMessage(text("no_site"), true);
-            return null;
-        }
-        var here = p.blockPosition();
-        var home = BlockPos.of(record.getLong("home"));
-        int distance = range(here,site);
-        boolean near = distance <= REGION;
-        int hour = hour();
-        boolean night = hour >= 20 || hour < 5;
-        boolean morning = hour >= 6 && hour < 18;
-        Outfit kit = opened || (near && stage == 2) ? Outfit.inspect(p) : null;
-        int camp = (opened || near && stage == 3) && ground(p) ? Camp.inspect(p.serverLevel(),here) : 0;
-        int count = STREAK.getOrDefault(p, 0);
-        float temp = opened || stage == 2 && near ? temperature(p) : 0;
-        boolean advance = false;
-        switch (stage) {
-            case 0 -> {
-                if (opened && p.isShiftKeyDown() && kit.ready() && distance >= MIN_TRIP && ground(p)) {
-                    home = here;
-                    record.putLong("home", home.asLong());
-                    record.putLong("start", Calendars.SERVER.getTotalCalendarDays());
-                    advance = true;
-                }
-            }
-            case 1 -> advance = near && ground(p);
-            case 2 -> {
-                if (near && night && outdoors(p) && kit.thermometer() && Float.isFinite(temp) && temp <= COLD) {
-                    record.putInt("reading", Math.round(temp * 10));
-                    record.putInt("hour", hour);
-                    record.putLong("sample", here.asLong());
-                    record.putLong("date", Calendars.SERVER.getTotalCalendarDays());
-                    advance = true;
-                }
-            }
-            case 3 -> {
-                if (!opened) {
-                    count = near && night && camp == Camp.READY && Outfit.worn(p) >= 2 ? count + 1 : 0;
-                    if (count > 0 && count % 15 == 0 && count < WATCH)
-                        p.displayClientMessage(text("holding", count, WATCH), true);
-                    if (count == 0 && STREAK.containsKey(p)) p.displayClientMessage(text("lost"), true);
-                    if (count > 0) STREAK.put(p,count);
-                    else STREAK.remove(p);
-                    if (count >= WATCH) {
-                        STREAK.remove(p);
-                        record.putLong("camp", here.asLong());
-                        advance = true;
-                    }
-                }
-            }
-            case 4 -> advance = near && morning && outdoors(p);
-            case 5 -> {
-                if (range(here,home) <= HOME && ground(p) && opened && p.isShiftKeyDown()) {
-                    record.putLong("elapsed", Math.max(0L, Calendars.SERVER.getTotalCalendarDays() - record.getLong("start")));
-                    advance = true;
-                }
-            }
-        }
-        if (advance) {
-            record.putInt("stage", ++stage);
-            save(p, KEY, record);
-            award(p, "yakutsk/" + MILESTONES[stage-1]);
-            p.displayClientMessage(text("stamp", text("yak.title." + (stage-1))), true);
-            p.playNotifySound(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN,
-                net.minecraft.sounds.SoundSource.PLAYERS, .8f, .82f + stage * .07f);
-        }
-        if (!opened) return null;
-        // Also repair legitimately reset advancement criteria on a journal re-read.
-        for (int i = 0; i < Math.min(stage, MILESTONES.length); i++)
-            award(p, "yakutsk/" + MILESTONES[i]);
-        CompoundTag view = record.copy();
-        view.putInt("trip", distance);
-        view.putLong("site", site.asLong());
-        view.putInt("return", range(here,home));
-        view.putInt("temperature", Math.round(temp * 10));
-        view.putInt("clock", hour);
-        view.putInt("layers", kit.layers());
-        view.putInt("portions", kit.portions());
-        view.putBoolean("thermometer", kit.thermometer());
-        view.putBoolean("tinder", kit.tinder());
-        view.putInt("room", camp);
-        view.putInt("progress", count);
-        view.putBoolean("ground", ground(p));
-        view.putBoolean("sky", outdoors(p));
-        return view;
-    }
-
-    private Survey() {}
 }

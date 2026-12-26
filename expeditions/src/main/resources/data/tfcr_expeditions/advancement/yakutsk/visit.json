@@ -1,0 +1,28 @@
+{
+  "parent": "tfc:world/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "expedition.tfcr_expeditions.visit"
+    },
+    "description": {
+      "translate": "expedition.tfcr_expeditions.visit.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "record": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "record"
+    ]
+  ]
+}

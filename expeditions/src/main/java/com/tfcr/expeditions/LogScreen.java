@@ -18,7 +18,6 @@ final class LogScreen extends Screen implements com.tfcr.tfcrfixes.client.ReadWi
     private static final int SEAL = 0xff973f22, PALE = 0xff87ceba;
     private final CompoundTag page;
     private final int completed;
-    private final boolean winter;
     private int selected;
     private int x, y, w, h, spine, cell, count, rowY, scroll, overflow;
     private Component hover;
@@ -33,10 +32,9 @@ final class LogScreen extends Screen implements com.tfcr.tfcrfixes.client.ReadWi
     }
 
     private LogScreen(CompoundTag page) {
-        super(text(page.getBoolean("ice") ? "ice.name" : "yak.name"));
-        this.winter = page.getBoolean("ice");
+        super(text("ice.name"));
         this.page = page;
-        this.count = winter ? Winter.MILESTONES.length : Survey.MILESTONES.length;
+        this.count = Winter.MILESTONES.length;
         this.completed = Mth.clamp(page.getInt("stage"), 0, count);
         this.selected = Math.min(completed, count - 1);
     }
@@ -100,11 +98,11 @@ final class LogScreen extends Screen implements com.tfcr.tfcrfixes.client.ReadWi
 
     private Component goal(int i) {
         if (completed == count && i == count - 1)
-            return text(winter ? "ice.certificate" : "certificate", page.getLong("elapsed"), temp(page.getInt("reading")));
-        return text((winter ? "ice.body." : "yak.body.") + i);
+            return text("ice.certificate", page.getLong("elapsed"), temp(page.getInt("reading")));
+        return text("ice.body." + i);
     }
 
-    private Component winterStatus(int i) {
+    private Component status(int i) {
         if (completed > i) return i == 5 ? text("ice.sample", temp(page.getInt("reading"))) : text("done");
         if (i > completed) return text("ice.later");
         if (i == 1) return text("holding", page.getInt("charge"), Winter.WARM_UP);
@@ -133,28 +131,6 @@ final class LogScreen extends Screen implements com.tfcr.tfcrfixes.client.ReadWi
             return text("ice.cold");
         }
         return text("ice.seal");
-    }
-
-    private Component status(int i) {
-        if (winter) return winterStatus(i);
-        if (completed > i && (i != 2 || !page.contains("reading"))) return text("done");
-        return switch (i) {
-            case 0 -> text("kit", page.getInt("layers"), page.getInt("portions"),
-                page.getBoolean("thermometer") ? "+" : "–", page.getBoolean("tinder") ? "+" : "–");
-            case 1 -> text("range", page.getInt("trip"));
-            case 2 -> completed > 2 ? text("sample",temp(page.getInt("reading")),page.getInt("hour"))
-                : text(page.getBoolean("sky") ? "sky" : "need_sky");
-            case 3 -> {
-                int room=page.getInt("room");
-                if ((room & Camp.ROOF) == 0) yield text("need_roof");
-                if ((room & Camp.WALLS) == 0) yield text("need_walls");
-                if ((room & Camp.FIRE) == 0) yield text("need_fire");
-                if (page.getInt("layers") < 2) yield text("need_coat");
-                yield text("holding",page.getInt("progress"),Survey.WATCH);
-            }
-            case 4 -> text(page.getBoolean("sky") ? "sky" : "need_sky");
-            default -> page.contains("home") ? text("range",page.getInt("return")) : text("no_start");
-        };
     }
 
     private static void star(GuiGraphics g, int cx, int cy, int colour) {
@@ -190,13 +166,12 @@ final class LogScreen extends Screen implements com.tfcr.tfcrfixes.client.ReadWi
             g.fill(x+11,cy-4,x+20,cy+5,badge);
             if (i>=completed) g.fill(x+13,cy-2,x+18,cy+3,active?PAPER:WATER);
             if (i==completed) g.fill(x+14,cy-1,x+17,cy+2,badge);
-            line(g,text((winter ? "ice.title." : "yak.title.")+i),x+26,cy-4,spine-x-33,active?INK:i==completed?SUN:PAPER,mx,my);
+            line(g,text("ice.title."+i),x+26,cy-4,spine-x-33,active?INK:i==completed?SUN:PAPER,mx,my);
         }
         int l=spine+9, span=r-l-9;
-        String marker = winter ? (selected == 6 && page.contains("site") ? "site" : "home")
-                               : (selected == 5 && page.contains("home") ? "home" : "site");
+        String marker = selected == 6 && page.contains("site") ? "site" : "home";
         BlockPos target = BlockPos.of(page.getLong(marker));
-        Component position = winter && !page.contains(marker) ? text("ice.first")
+        Component position = !page.contains(marker) ? text("ice.first")
             : Component.literal("X " + target.getX() + "   Z " + target.getZ());
         line(g,position,l,y+34,span-20,WATER,mx,my);
         star(g,r-17,y+37,SEAL);
@@ -217,11 +192,8 @@ final class LogScreen extends Screen implements com.tfcr.tfcrfixes.client.ReadWi
         }
         g.fill(l-2,footer+2,r-7,b-25,MIST);
         line(g,status(selected),l+2,footer+8,span-4,selected<completed?WATER:SEAL,mx,my);
-        Component footerText = text(completed == count ? "sealed" : "carry");
-        if (winter) {
-            int days = page.getInt("front");
-            footerText = days == 0 ? text("ice.today",page.getInt("heat")) : text("ice.weather",page.getInt("heat"),days);
-        }
+        int days = page.getInt("front");
+        Component footerText = days == 0 ? text("ice.today",page.getInt("heat")) : text("ice.weather",page.getInt("heat"),days);
         line(g,footerText,x+8,b-14,w-62,PAPER,mx,my);
         g.drawString(font,completed+" / "+count,r-38,b-14,SUN,false);
         if (hover!=null) g.renderTooltip(font,hover,mx,my);

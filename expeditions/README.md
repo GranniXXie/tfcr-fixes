@@ -4,15 +4,13 @@ Part of TerraFirma Rebirth 2 for Minecraft 1.21.1. Both client and server need t
 
 ## Choose a world
 
-- Standard worlds have no additional cold penalty. A world with a Yakutsk entry in the active TFC Real World projection offers the northern survey.
+- Standard worlds have no additional cold penalty. A world with a Yakutsk entry in the active TFC Real World projection awards a personal challenge when a survival player sets foot within 224 blocks of that waypoint. Starting there counts. No log, time gate or return trip is required.
 - Select Ice Age on the Game tab before creating a new local world. To generate a fresh dedicated world with the same option, put `-Dtfcr.iceAge=true` in the server JVM arguments before the first start. Remove the argument afterwards. The saved rule is authoritative after initialisation. A running server restores it if a command changes it.
-- Keep both `tfcr_winter.snbt` and `tfcr_yakutsk.snbt` on disk. The server filters chapter loading, so clients receive the itinerary for that world. Switch modes by creating a separate world. Back up existing worlds and FTB team data before upgrading.
+- Only Ice Age worlds load the winter quest chapter. The retired Yakutsk chapter is ignored on upgrades. Its six old hidden advancement IDs remain readable for existing player data. They have no display, trigger or reward in the new route. Existing logbooks in a standard world simply show the current coordinates.
 
-## Field work
+## Ice Age field work
 
-Use two paper, one jute fibre and charcoal to make the field log. Use the log to check the next objective. Sneak and use it for departure and return. Progress is checked for a living survival player in the overworld. Private progress and team quest display have different scopes. A teammate's completion does not make the return trip for you.
-
-In a standard world, leave from at least 2,000 blocks from Yakutsk. Take two pieces of warm armour, a thermometer, a way to light a fire and four fresh food portions. Take a reading outdoors within 224 blocks of the city in the cold part of the year. A reading at or below −10 °C between 20:00 and 05:00 qualifies. Spend 60 consecutive seconds in a warm shelter that night, step outside during the day and check in within 96 blocks of departure.
+Use two paper, one jute fibre and charcoal to make the field log. Open the log to check the next objective. Sneak and use it for departure and return. Only a living survival player in the overworld can sign in. A teammate's completion does not complete your own log.
 
 In Ice Age, overworld instantaneous temperatures are lowered by 16 °C from Y 63 upwards, and by 22 °C on every sixth calendar day. The adjustment decreases to zero at Y 0. The generator and annual averages are unchanged. One survival starter kit and a 15-minute grace effect help with the first fire. Stand near a lit hearth for eight seconds. The warmth reserve lowers the Cold Sweat freezing threshold by 10 °C for up to three minutes or six with two warm layers. Rain consumes the reserve twice as quickly, immersion six times as quickly.
 

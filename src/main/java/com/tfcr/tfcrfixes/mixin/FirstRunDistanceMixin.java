@@ -24,6 +24,7 @@ public abstract class FirstRunDistanceMixin {
         options.graphicsMode().set(GraphicsStatus.FAST);
         options.particles().set(ParticleStatus.DECREASED);
         options.biomeBlendRadius().set(1);
+        options.enableVsync().set(false);
         options.framerateLimit().set(90);
     }
 }

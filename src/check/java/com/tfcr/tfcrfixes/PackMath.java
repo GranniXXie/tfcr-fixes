@@ -54,9 +54,29 @@ public final class PackMath {
         require(next.monthly(0).isEmpty() && next.daily(22, 8).isEmpty(), "another world");
     }
 
+    private static void coasts() {
+        int x = 31411, z = -14807;
+        var ocean = com.tfcr.tfcrfixes.arrival.ShoreSearch.order(x, z, (a, b) -> false);
+        var missing = com.tfcr.tfcrfixes.arrival.ShoreSearch.order(x, z, null);
+        require(ocean.equals(missing) && ocean.size() == 17, "island fallback and ticket cap");
+        for (int base : new int[] {x, -x, 0, -1}) {
+            int west = base & ~15, north = (z & ~15) + 48;
+            int[] cost = {0};
+            var list = com.tfcr.tfcrfixes.arrival.ShoreSearch.order(base, z, (a, b) -> {
+                cost[0]++;
+                return a >= west && a < west + 16 && b >= north && b < north + 16;
+            });
+            require(cost[0] <= 1760, "bounded map probes");
+            require(list.size() == 17 && list.stream().distinct().count() == 17, "unique chunk tickets");
+            require(list.getFirst().x() == 0 && list.getFirst().z() == 0, "check waypoint first");
+            require(list.get(1).x() == 0 && list.get(1).z() == 3, "island between old probes");
+        }
+    }
+
     public static void main(String[] args) throws InterruptedException {
         altitude();
         climate();
-        System.out.println("Flight scale and climate checks passed");
+        coasts();
+        System.out.println("Flight scale, climate and coastal route checks passed");
     }
 }

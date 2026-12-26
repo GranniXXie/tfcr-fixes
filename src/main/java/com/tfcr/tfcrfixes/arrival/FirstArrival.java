@@ -6,6 +6,9 @@ import java.nio.file.Files;
 import java.util.ArrayDeque;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.List;
+import net.yazloysasha.tfcrealworld.util.registry.ContinentNoiseRegistry;
+import net.yazloysasha.tfcrealworld.world.noise.png.PNGContinentNoise.ContinentBand;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,13 +20,14 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.IEventBus;
@@ -41,10 +45,9 @@ public final class FirstArrival {
     private static final String SEEN = "tfcr_first_arrival_v1";
     private static final Map<UUID, Invitation> open = new HashMap<>();
     private static final ArrayDeque<Search> queue = new ArrayDeque<>();
-    private static int active;
-    // Sample whole chunks, then expand over coastlines without blocking the server thread.
-    private static final int[][] OFFSETS = {{0,0},{1,0},{-1,0},{0,1},{0,-1},{3,3},{-3,-3},
-        {3,-3},{-3,3},{7,0},{-7,0},{0,7},{0,-7},{10,10},{10,-10},{-10,10},{-10,-10}};
+    private static final ArrayDeque<Search> active = new ArrayDeque<>();
+    private static final int TIMEOUT = 20 * 120;
+    private static final TicketType<UUID> ARRIVAL = TicketType.create("tfcr_arrival", UUID::compareTo, TIMEOUT + 1);
     private static final int MAX_JOBS = 2;
     private FirstArrival() {}
 
@@ -80,7 +83,25 @@ public final class FirstArrival {
             });
     }
 
-    private record Invitation(ServerPlayer player, int at) {}
+    private record Invitation(ServerPlayer player, int at, java.util.Set<String> failed) {
+        Invitation(ServerPlayer player, int at) {
+            this(player, at, new java.util.HashSet<>());
+        }
+    }
+    // Only an unsuccessful search may return the original first-login invitation.
+    // Never extend its deadline, reset persisted eligibility or re-open after travel.
+    private static void requestAgain(Invitation invitation, String city) {
+        var p = invitation.player();
+        if (!eligible(p)) return;
+        if (p.server.getTickCount() - invitation.at() >= 20 * 600) {
+            p.sendSystemMessage(Component.translatable("tfcr.arrival.expired"));
+            return;
+        }
+        invitation.failed().add(city);
+        open.put(p.getUUID(), invitation);
+        p.sendSystemMessage(Component.translatable("tfcr.arrival.retry"));
+        PacketDistributor.sendToPlayer(p, new Offer(true));
+    }
     private static void login(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || p.level().dimension() != Level.OVERWORLD) return;
         CompoundTag data = p.getPersistentData();
@@ -99,11 +120,16 @@ public final class FirstArrival {
     private static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         open.computeIfPresent(event.getEntity().getUUID(), (id, inv) -> inv.player() == event.getEntity() ? null : inv);
         queue.removeIf(q -> q.player == event.getEntity());
+        active.removeIf(q -> {
+            if (q.player != event.getEntity()) return false;
+            q.release();
+            return true;
+        });
     }
     private static void stop(ServerStoppedEvent event) {
         open.clear();
         queue.clear();
-        active = 0;
+        active.clear();
     }
     private static boolean eligible(ServerPlayer p) {
         return p.server.getPlayerList().getPlayer(p.getUUID()) == p && p.isAlive() && !p.isRemoved()
@@ -123,10 +149,26 @@ public final class FirstArrival {
             if (age == 30) PacketDistributor.sendToPlayer(inv.player(), new Offer(true));
             return false;
         });
-        // Limit new generation requests across all players, including on a fresh multiplayer world.
-        if (active < MAX_JOBS && !queue.isEmpty() && tick % 3 == 0) {
+        if (tick % 60 == 0) {
+            for (Search pending : queue) pending.notifyPlayer();
+            for (Search pending : active) pending.notifyPlayer();
+        }
+        // getChunkFuture on the main thread pumps a managed wait. Instead
+        // request a bounded ticket and check readiness on subsequent ticks.
+        for (int n = active.size(); n > 0; n--) {
+            Search search = active.removeFirst();
+            try {
+                if (search.pending()) active.addLast(search);
+                else search.release();
+            } catch (RuntimeException error) {
+                search.release();
+                LOG.warn("Could not load arrival area for {}", search.city.id(), error);
+                if (eligible(search.player)) search.unavailable();
+            }
+        }
+        if (active.size() < MAX_JOBS && !queue.isEmpty() && tick % 3 == 0) {
             Search search = queue.removeFirst();
-            if (eligible(search.player)) search.next();
+            if (eligible(search.player)) active.addLast(search);
         }
     }
     private static void choose(ServerPlayer p, String ref) {
@@ -138,7 +180,11 @@ public final class FirstArrival {
         for (var city : ArrivalCities.active()) {
             if (!city.id().equals(ref)) continue;
             if (!p.serverLevel().getWorldBorder().isWithinBounds(new BlockPos(city.x(), 0, city.z()))) break;
-            queue.addLast(new Search(p, city));
+            if (inv.failed().contains(ref)) {
+                requestAgain(inv, ref);
+                return;
+            }
+            queue.addLast(new Search(inv, city));
             p.sendSystemMessage(Component.translatable("tfcr.arrival.searching"));
             return;
         }
@@ -146,57 +192,106 @@ public final class FirstArrival {
     }
 
     private static final class Search {
+        final Invitation invitation;
         final ServerPlayer player;
         final ArrivalCities.City city;
+        final List<ShoreSearch.Offset> probes;
         final int deadline;
+        final long started = System.nanoTime();
+        final ServerLevel level;
         int step;
-        Search(ServerPlayer player, ArrivalCities.City city) {
-            this.player = player;
+        ChunkPos requested;
+        int radius;
+        boolean notified;
+
+        Search(Invitation invitation, ArrivalCities.City city) {
+            this.invitation = invitation;
+            this.player = invitation.player();
             this.city = city;
-            this.deadline = player.server.getTickCount() + 20 * 120;
+            // Real World maps use TFC region coordinates (128 blocks per grid unit).
+            // This lookup is only a hint. A different generator may have no map at all.
+            var map = ContinentNoiseRegistry.any();
+            this.probes = ShoreSearch.order(city.x(), city.z(), map == null ? null : (x, z) -> {
+                var band = map.bandAtGridHard(x / 128.0, z / 128.0);
+                return band == ContinentBand.LAND || band == ContinentBand.ISLAND;
+            });
+            this.level = player.serverLevel();
+            this.deadline = player.server.getTickCount() + TIMEOUT;
         }
-        void next() {
-            ServerLevel level = player.serverLevel();
-            if (step == OFFSETS.length || player.server.getTickCount() - deadline > 0) {
-                player.sendSystemMessage(Component.translatable("tfcr.arrival.unavailable"));
-                return;
+        void notifyPlayer() {
+            long seconds = (System.nanoTime() - started) / 1_000_000_000L;
+            if (seconds >= 3 && eligible(player)) {
+                notified = true;
+                player.displayClientMessage(Component.translatable("tfcr.arrival.scanning", seconds), true);
             }
-            int[] offset = OFFSETS[step++];
-            int cx = (city.x() >> 4) + offset[0], cz = (city.z() >> 4) + offset[1];
-            if (!level.getWorldBorder().isWithinBounds(new net.minecraft.world.level.ChunkPos(cx, cz))) {
-                queue.addLast(this);
-                return;
+        }
+        void release() {
+            if (requested != null) {
+                level.getChunkSource().removeRegionTicket(ARRIVAL, requested, radius, player.getUUID());
+                requested = null;
             }
-            active++;
-            level.getChunkSource().getChunkFuture(cx, cz, ChunkStatus.FULL, true).whenCompleteAsync((result, error) -> {
-                active--;
-                if (!eligible(player)) return;
-                if (error != null || player.server.getTickCount() - deadline > 0) {
-                    if (error != null) LOG.warn("Could not load arrival area for {}", city.id(), error);
-                    player.sendSystemMessage(Component.translatable("tfcr.arrival.unavailable"));
-                    return;
-                }
-                ChunkAccess chunk = result.orElse(null);
-                Landing landing = chunk == null ? null : safeSpot(level, chunk, city.x(), city.z());
-                if (landing == null) {
-                    queue.addLast(this);
-                    return;
-                }
-                BlockPos pos = landing.feet();
-                float yaw = landing.facing().toYRot();
-                player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, 0);
-                if (!player.blockPosition().equals(pos)) {
-                    player.sendSystemMessage(Component.translatable("tfcr.arrival.unavailable"));
-                    return;
-                }
-                // A chunk future can finish after the connection's tick. As for a
-                // dimension transition, use the accepted position for the next move.
-                player.connection.resetPosition();
-                player.setDeltaMovement(0, 0, 0);
-                player.fallDistance = 0;
-                player.setRespawnPosition(Level.OVERWORLD, pos, yaw, true, false);
-                player.sendSystemMessage(Component.translatable("tfcr.arrival.done"));
-            }, level.getServer());
+        }
+        void request(ChunkPos pos, int distance) {
+            level.getChunkSource().addRegionTicket(ARRIVAL, pos, distance, player.getUUID());
+            release();
+            requested = pos;
+            radius = distance;
+        }
+        void unavailable() {
+            if (notified) player.displayClientMessage(Component.empty(), true);
+            player.sendSystemMessage(Component.translatable("tfcr.arrival.unavailable"));
+        }
+        void noLanding() {
+            if (notified) player.displayClientMessage(Component.empty(), true);
+            requestAgain(invitation, city.id());
+        }
+        boolean pending() {
+            if (!eligible(player) || player.serverLevel() != level) return false;
+            if (player.server.getTickCount() - deadline > 0) {
+                noLanding();
+                return false;
+            }
+            if (requested == null) return next();
+            var source = level.getChunkSource();
+            ChunkAccess chunk = source.getChunkNow(requested.x, requested.z);
+            if (chunk == null) return true;
+            if (radius > 0) {
+                // Make the first few steps safe, even on the edge of a chunk.
+                for (int x = -1; x <= 1; ++x)
+                    for (int z = -1; z <= 1; ++z)
+                        if (source.getChunkNow(requested.x + x, requested.z + z) == null) return true;
+            }
+            Landing landing = safeSpot(level, chunk, city.x(), city.z());
+            if (landing == null) return next();
+            if (radius == 0) {
+                request(requested, 1);
+                return true;
+            }
+            BlockPos pos = landing.feet();
+            float yaw = landing.facing().toYRot();
+            player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, yaw, 0);
+            if (!player.blockPosition().equals(pos)) {
+                unavailable();
+                return false;
+            }
+            player.connection.resetPosition();
+            player.setDeltaMovement(0, 0, 0);
+            player.fallDistance = 0;
+            player.setRespawnPosition(Level.OVERWORLD, pos, yaw, true, false);
+            if (notified) player.displayClientMessage(Component.empty(), true);
+            player.sendSystemMessage(Component.translatable("tfcr.arrival.done"));
+            return false;
+        }
+        boolean next() {
+            while (step < probes.size()) {
+                var offset = probes.get(step++);
+                ChunkPos pos = new ChunkPos((city.x() >> 4) + offset.x(), (city.z() >> 4) + offset.z());
+                if (!level.getWorldBorder().isWithinBounds(pos)) continue;
+                request(pos, 0);
+                return true;
+            }
+            noLanding();
+            return false;
         }
     }
 
@@ -211,6 +306,9 @@ public final class FirstArrival {
         return state.getFluidState().isEmpty() && state.isFaceSturdy(chunk, pos, Direction.UP)
             && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES) && !state.hasBlockEntity()
             && !state.is(Blocks.MAGMA_BLOCK) && !state.is(Blocks.CACTUS) && !state.is(Blocks.POWDER_SNOW)
+            // The top of a floating iceberg can be a full, perfectly flat floor.
+            && !state.is(BlockTags.ICE) && !state.is(Blocks.PACKED_ICE) && !state.is(Blocks.BLUE_ICE)
+            && !state.is(net.dries007.tfc.common.blocks.TFCBlocks.SEA_ICE.get())
             && !state.is(Blocks.MANGROVE_ROOTS)
             && !state.is(net.dries007.tfc.common.blocks.TFCBlocks.TREE_ROOTS.get());
     }

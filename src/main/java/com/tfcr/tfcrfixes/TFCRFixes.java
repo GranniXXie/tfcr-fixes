@@ -33,6 +33,7 @@ public class TFCRFixes {
     public TFCRFixes(IEventBus modEventBus) {
         if (ModList.get().isLoaded("tfc_alloy_ext")) AlloyDisplayLog.register();
         WorldCaches.register();
+        if (ModList.get().isLoaded("cablecars")) CablecarRetries.register();
         SimpleBoats.register(modEventBus);
         if (ModList.get().isLoaded("tfc") && ModList.get().isLoaded("immersiveengineering")) {
             RailgunRods.register();
@@ -56,6 +57,9 @@ public class TFCRFixes {
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             com.tfcr.tfcrfixes.client.RecipeButtonClickHandler.register();
+            if (ModList.get().isLoaded("immersiveengineering")) {
+                com.tfcr.tfcrfixes.client.ManualUnlocks.register(modEventBus);
+            }
             if (ModList.get().isLoaded("tfc") && ModList.get().isLoaded("estfc")
                     && ModList.get().isLoaded("eclipticseasons_voxycompact")
                     && ModList.get().isLoaded("voxy") && ModList.get().isLoaded("roxy")) {

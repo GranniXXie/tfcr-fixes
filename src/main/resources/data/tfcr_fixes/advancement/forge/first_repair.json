@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "restored": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

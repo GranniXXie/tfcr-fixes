@@ -25,6 +25,7 @@ import net.yazloysasha.tfcrealworld.config.TFCRealWorldConfig;
 
 public final class ArrivalScreen extends Screen implements ReadWithoutToasts {
     private static boolean pending;
+    private static boolean attempted;
     private static final int ROW = 14;
     private static final int GOLD = 0xffffd581;
     private static final int INK = 0xff112533;
@@ -49,7 +50,7 @@ public final class ArrivalScreen extends Screen implements ReadWithoutToasts {
         NeoForge.EVENT_BUS.addListener(ArrivalScreen::openWhenReady);
         NeoForge.EVENT_BUS.addListener(ArrivalScreen::logout);
     }
-    private static void logout(ClientPlayerNetworkEvent.LoggingOut event) { pending = false; }
+    private static void logout(ClientPlayerNetworkEvent.LoggingOut event) { pending = false; attempted = false; }
     private static void openWhenReady(ClientTickEvent.Post event) {
         if (!pending) return;
         Minecraft mc = Minecraft.getInstance();
@@ -128,6 +129,7 @@ public final class ArrivalScreen extends Screen implements ReadWithoutToasts {
     private void submit(String ref) {
         if (!sent && minecraft.getConnection() != null) {
             sent = true;
+            attempted = !ref.isEmpty();
             PacketDistributor.sendToServer(new FirstArrival.Choose(ref));
         }
         minecraft.setScreen(null);
@@ -213,7 +215,7 @@ public final class ArrivalScreen extends Screen implements ReadWithoutToasts {
         String count = visible.size() + " / " + cities.size();
         int countX = left + font.width(title) + 12;
         if (countX + font.width(count) <= edge) g.drawString(font, count, countX, top - 29, WHITE);
-        g.drawString(font, font.plainSubstrByWidth(label("help").getString(), edge - left), left, top - 15, 0xffbed2d9);
+        g.drawString(font, font.plainSubstrByWidth(label(attempted ? "retry" : "help").getString(), edge - left), left, top - 15, 0xffbed2d9);
         g.enableScissor(left, top, left + mapW, top + mapH);
         var map = GeographyMapTexture.getOrCreate();
         int tw = GeographyMapTexture.width(), th = GeographyMapTexture.height();

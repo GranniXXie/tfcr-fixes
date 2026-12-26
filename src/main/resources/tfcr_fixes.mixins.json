@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
+    "RepairWeldMixin",
     "RegistryEnumScanMixin",
     "AltitudePacketMixin",
     "EngineCompatPackMixin",
@@ -42,6 +43,8 @@
     "CreateObbManifoldNullGuardMixin",
     "SableSeatPositionGuardMixin",
     "LoadedPearlMixin",
+    "LakeFishMixin",
+    "CablecarRetryMixin",
     "SurveyMapMixin",
     "SharedAtlasMixin",
     "RetiredPlotMixin",
@@ -69,8 +72,13 @@
     "PortableEngineFuelMixin"
   ],
   "client": [
+    "RepairPreviewMixin",
     "AmbientScreenMixin",
     "ForegroundFrameMixin",
+    "ClientVirtualLightMixin",
+    "LevititeDescriptionMixin",
+    "ManualToastMixin",
+    "EmptyPhysicsMixin",
     "FirstRunDistanceMixin",
     "DriverArmsMixin",
     "DriverReinsMixin",

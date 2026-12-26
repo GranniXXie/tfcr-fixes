@@ -33,6 +33,10 @@ public class TFCRFixes {
     public TFCRFixes(IEventBus modEventBus) {
         if (ModList.get().isLoaded("tfc_alloy_ext")) AlloyDisplayLog.register();
         WorldCaches.register();
+        MapSessions.register();
+        if (ModList.get().isLoaded("sable_schematic_api") && ModList.get().isLoaded("copycats")) {
+            BoardQuote.register(modEventBus);
+        }
         if (ModList.get().isLoaded("cablecars")) CablecarRetries.register();
         SimpleBoats.register(modEventBus);
         if (ModList.get().isLoaded("tfc") && ModList.get().isLoaded("immersiveengineering")) {
@@ -57,6 +61,16 @@ public class TFCRFixes {
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             com.tfcr.tfcrfixes.client.RecipeButtonClickHandler.register();
+            if (ModList.get().isLoaded("patchouli") && ModList.get().isLoaded("ponder")
+                    && ModList.get().isLoaded("pondererlib")) {
+                com.tfcr.tfcrfixes.client.PagePonder.register();
+            }
+            if (ModList.get().isLoaded("ftblibrary")) {
+                com.tfcr.tfcrfixes.client.QuestPictures.register();
+            }
+            if (ModList.get().isLoaded("cold_sweat")) {
+                com.tfcr.tfcrfixes.client.ColdSweatLogout.register();
+            }
             if (ModList.get().isLoaded("immersiveengineering")) {
                 com.tfcr.tfcrfixes.client.ManualUnlocks.register(modEventBus);
             }

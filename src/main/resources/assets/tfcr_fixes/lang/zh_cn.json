@@ -46,5 +46,11 @@
   "tfcr_fixes.weld.preview": "焊补能恢复 %1$s 点耐久。%2$s%% 的概率只补 %3$s 点。消耗这份补料和 1 份助焊剂。",
   "tfcr_fixes.weld.exact": "补满还差 %s 点。焊一次会用掉整份补料和 1 份助焊剂。",
   "tfcr_fixes.weld.done": "焊好了，耐久 +%s。",
-  "tfcr_fixes.weld.loss": "有些补料烧损了，这次补了 %s 点耐久。"
+  "tfcr_fixes.weld.loss": "有些补料烧损了，这次补了 %s 点耐久。",
+  "tfcr_fixes.smoke.missing": "正下方 %s 格内需要普通篝火",
+  "tfcr_fixes.solar.rain": "雨天暂停，雨停后继续",
+  "tfcr_fixes.smoke.cold": "篝火已冷，添原木重新点火",
+  "tfcr_fixes.guide.ponder": "查看思索",
+  "tfcr_fixes.guide.ponder_tip": "播放本条目的演示，返回后接着看这一页。",
+  "tfcr_fixes.guide.no_scene": "没有找到对应的思索，请检查是否装了场景包。"
 }

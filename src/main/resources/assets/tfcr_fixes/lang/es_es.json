@@ -46,5 +46,11 @@
   "tfcr_fixes.weld.preview": "Recupera %1$s de durabilidad. Hay un %2$s%% de probabilidad de recuperar solo %3$s. Consume el metal y 1 fundente.",
   "tfcr_fixes.weld.exact": "Recupera los últimos %s puntos. Gasta la pieza entera de metal y 1 fundente.",
   "tfcr_fixes.weld.done": "Soldadura lista. Durabilidad +%s.",
-  "tfcr_fixes.weld.loss": "Se perdió algo de metal. Recuperaste %s de durabilidad."
+  "tfcr_fixes.weld.loss": "Se perdió algo de metal. Recuperaste %s de durabilidad.",
+  "tfcr_fixes.smoke.missing": "Pon una hoguera sencilla justo debajo, a %s bloques o menos",
+  "tfcr_fixes.solar.rain": "En pausa hasta que deje de llover",
+  "tfcr_fixes.smoke.cold": "La hoguera está fría. Añade troncos y vuelve a encenderla.",
+  "tfcr_fixes.guide.ponder": "Ver escena",
+  "tfcr_fixes.guide.ponder_tip": "Mira la demostración. Al volver, seguirás en esta página.",
+  "tfcr_fixes.guide.no_scene": "Falta la escena. Comprueba el paquete de escenas."
 }

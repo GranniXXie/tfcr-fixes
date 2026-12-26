@@ -274,6 +274,11 @@ public final class FirstArrival {
                 unavailable();
                 return false;
             }
+            // The same-level six-argument teleport only sends the position.
+            // Transfer tracking now and bridge the nine ready chunks until
+            // the player's own tickets have propagated, even during a slow client load.
+            source.addRegionTicket(TicketType.POST_TELEPORT, requested, 1, player.getId());
+            source.move(player);
             player.connection.resetPosition();
             player.setDeltaMovement(0, 0, 0);
             player.fallDistance = 0;

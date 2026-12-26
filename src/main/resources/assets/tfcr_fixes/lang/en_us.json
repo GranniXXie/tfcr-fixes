@@ -46,5 +46,11 @@
   "tfcr_fixes.weld.preview": "Weld to restore %1$s durability. %2$s%% chance to restore only %3$s. Uses this metal and 1 flux.",
   "tfcr_fixes.weld.exact": "Restores the last %s durability. Uses the whole piece of metal and 1 flux.",
   "tfcr_fixes.weld.done": "Weld complete. Durability +%s.",
-  "tfcr_fixes.weld.loss": "Some metal burned away. Restored %s durability."
+  "tfcr_fixes.weld.loss": "Some metal burned away. Restored %s durability.",
+  "tfcr_fixes.smoke.missing": "Place a plain firepit directly below, within %s blocks",
+  "tfcr_fixes.solar.rain": "Paused until the rain stops",
+  "tfcr_fixes.smoke.cold": "Cold firepit. Add logs and relight it.",
+  "tfcr_fixes.guide.ponder": "Ponder",
+  "tfcr_fixes.guide.ponder_tip": "Watch this entry in action. Back returns to this page.",
+  "tfcr_fixes.guide.no_scene": "This scene is missing. Check the scene pack."
 }

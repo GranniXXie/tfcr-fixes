@@ -74,6 +74,9 @@ public class TFCRFixes {
             if (ModList.get().isLoaded("immersiveengineering")) {
                 com.tfcr.tfcrfixes.client.ManualUnlocks.register(modEventBus);
             }
+            if (ModList.get().isLoaded("tfc") && !Boolean.getBoolean("tfcr.disableSeasonalRefresh")) {
+                com.tfcr.tfcrfixes.client.CalendarLeaves.register();
+            }
             if (ModList.get().isLoaded("tfc") && ModList.get().isLoaded("estfc")
                     && ModList.get().isLoaded("eclipticseasons_voxycompact")
                     && ModList.get().isLoaded("voxy") && ModList.get().isLoaded("roxy")) {

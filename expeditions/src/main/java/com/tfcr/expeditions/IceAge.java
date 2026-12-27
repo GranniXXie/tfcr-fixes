@@ -13,7 +13,8 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 public final class IceAge {
     private static volatile WeakReference<MinecraftServer> owner = new WeakReference<>(null);
     private static volatile boolean enabled;
-    private static volatile boolean local;
+    private static volatile boolean local, escape;
+    private static volatile long clientOrigin = WinterClock.NONE;
 
     public static final GameRules.Key<GameRules.BooleanValue> RULE = GameRules.register(
         "tfcrIceAge", GameRules.Category.MISC, GameRules.BooleanValue.create(false, IceAge::lock));
@@ -28,13 +29,15 @@ public final class IceAge {
         if (server.isDedicatedServer() && !server.getWorldData().overworldData().isInitialized()
                 && Boolean.getBoolean("tfcr.iceAge")) rule.set(true, null);
         enabled = rule.get();
+        escape = enabled && (!server.getWorldData().overworldData().isInitialized() || WinterClock.hasRun(server));
         owner = new WeakReference<>(server);
     }
 
     static void stopped(ServerStoppedEvent event) {
         if (owner.refersTo(event.getServer())) {
             owner.clear();
-            enabled = false;
+            enabled = escape = false;
+            WinterClock.clear();
         }
     }
 
@@ -42,7 +45,16 @@ public final class IceAge {
         return server != null && (owner.refersTo(server) ? enabled : server.getWorldData().getGameRules().getBoolean(RULE));
     }
 
-    static void sync(boolean value) { local = value; }
+    public static boolean exodus(MinecraftServer server) {
+        return server != null && owner.refersTo(server) && escape;
+    }
+
+    public static long elapsed() { return WinterClock.elapsed(); }
+
+    static void sync(boolean value, long origin) {
+        clientOrigin = origin;
+        local = value;
+    }
 
     public static boolean front(long ticks) {
         return Math.floorMod(Math.floorDiv(ticks, 24000L), 6) == 5;
@@ -52,12 +64,21 @@ public final class IceAge {
         return 5 - Math.floorMod(Math.floorDiv(ticks, 24000L), 6);
     }
 
-    /** Leave annual averages, spawn validity, geology, other dimensions and deep caves alone. */
+    /** Leave annual averages, spawn validity, geology, other dimensions alone. */
     public static float reduce(float temperature, LevelReader reader, int y, long ticks) {
-        if (y <= 0 || !(reader instanceof Level level) || level.dimension() != Level.OVERWORLD
+        if (!(reader instanceof Level level) || level.dimension() != Level.OVERWORLD
                 || !(level.isClientSide ? local : enabled)) return temperature;
-        float scale = y >= 63 ? 1f : y / 63f;
+        float scale = Math.clamp(y / 63f, 0f, 1f);
+        long origin = level.isClientSide ? clientOrigin : WinterClock.origin();
+        if (origin != WinterClock.NONE)
+            return temperature - WinterClock.penalty(ticks - origin, scale);
+        if (!level.isClientSide && escape) return temperature;
         return temperature - (front(ticks) ? 22f : 16f) * scale;
+    }
+
+    public static boolean sealed(net.minecraft.world.level.LevelAccessor world) {
+        return world instanceof net.minecraft.server.level.ServerLevel level && level.dimension() == Level.OVERWORLD
+                && exodus(level.getServer()) && elapsed() >= WinterClock.LIMIT;
     }
 
     private IceAge() {}

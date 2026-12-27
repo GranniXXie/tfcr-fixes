@@ -7,7 +7,16 @@
     "QuestChaptersMixin",
     "ColdStoreMixin",
     "ColdStoreDetectorMixin",
-    "GlacialTemperatureMixin"
+    "GlacialTemperatureMixin",
+    "FrozenFieldMixin",
+    "FrozenPlanterMixin",
+    "FrozenGrapeMixin",
+    "FrozenClocheMixin",
+    "FrozenSproutMixin",
+    "FrozenBushMixin",
+    "FrozenBranchMixin",
+    "FrozenSaplingMixin",
+    "FrozenBeeMixin"
   ],
   "client": [
     "GlacialDistanceMixin",

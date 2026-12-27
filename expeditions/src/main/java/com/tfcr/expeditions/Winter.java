@@ -37,7 +37,7 @@ final class Winter {
         int lastSecond = -1;
     }
 
-    private static void give(ServerPlayer p, String item, int count) {
+    static void give(ServerPlayer p, String item, int count) {
         BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(item)).ifPresent(value -> {
             ItemStack stack = new ItemStack(value, count);
             if (!p.addItem(stack) && !stack.isEmpty()) p.drop(stack, false);
@@ -47,6 +47,11 @@ final class Winter {
     private static void welcome(ServerPlayer p, CompoundTag data) {
         data.putBoolean("supplied", true);
         Survey.save(p, KEY, data);
+        issue(p);
+        p.sendSystemMessage(text("ice.welcome"));
+    }
+
+    static void issue(ServerPlayer p) {
         give(p, "tfcr_expeditions:field_log", 1);
         give(p, "tfc:firestarter", 1);
         give(p, "minecraft:stick", 8);
@@ -55,7 +60,10 @@ final class Winter {
         var grace = p.getEffect(ModEffects.GRACE);
         if (grace == null || grace.endsWithin(17999))
             p.addEffect(new MobEffectInstance(ModEffects.GRACE, 18000, 0, false, false, true));
-        p.sendSystemMessage(text("ice.welcome"));
+    }
+
+    static void charge(ServerPlayer p, int room) {
+        warm(p, ACTIVE.computeIfAbsent(p, ignored -> new Watch()), room);
     }
 
     private static void modifier(ServerPlayer p, boolean warm) {

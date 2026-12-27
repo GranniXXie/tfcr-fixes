@@ -39,10 +39,13 @@ public final class Expeditions {
             event.enqueueWork(() -> { java.util.Objects.requireNonNull(IceAge.RULE); }));
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, IceAge::starting);
         NeoForge.EVENT_BUS.addListener(IceAge::stopped);
+        NeoForge.EVENT_BUS.addListener(WinterClock::start);
+        NeoForge.EVENT_BUS.addListener(WinterClock::tick);
+        NeoForge.EVENT_BUS.addListener(Whiteout::food);
         NeoForge.EVENT_BUS.addListener(Expeditions::login);
         NeoForge.EVENT_BUS.addListener(
             (net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) -> {
-                if (e.getEntity() instanceof ServerPlayer p && IceAge.active(p.server)) Winter.leave(p);
+                if (e.getEntity() instanceof ServerPlayer p && IceAge.active(p.server)) { Winter.leave(p); Crossing.leave(p); }
             });
         if (FMLEnvironment.dist == Dist.CLIENT) LogScreen.initClient();
         bus.addListener(Expeditions::register);
@@ -63,27 +66,36 @@ public final class Expeditions {
         @Override public Type<Page> type() { return TYPE; }
     }
 
-    public record Season(boolean winter) implements CustomPacketPayload {
+    public record Season(boolean winter, long origin) implements CustomPacketPayload {
         static final Type<Season> TYPE = new Type<>(id("world_season"));
         @Override public Type<Season> type() { return TYPE; }
     }
 
     private static void login(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer))
-            PacketDistributor.sendToPlayer(p, new Season(IceAge.active(p.server)));
+            sendSeason(p);
+    }
+
+    static void sendSeason(ServerPlayer p) {
+        PacketDistributor.sendToPlayer(p, new Season(IceAge.active(p.server), WinterClock.origin()));
     }
 
     private static void register(RegisterPayloadHandlersEvent event) {
-        var network = event.registrar("2");
-        network.playToClient(Season.TYPE, StreamCodec.composite(ByteBufCodecs.BOOL, Season::winter, Season::new),
-            (update, ctx) -> IceAge.sync(update.winter()));
+        var network = event.registrar("3");
+        network.playToClient(Season.TYPE, StreamCodec.composite(ByteBufCodecs.BOOL, Season::winter, ByteBufCodecs.VAR_LONG, Season::origin, Season::new),
+            (update, ctx) -> IceAge.sync(update.winter(), update.origin()));
         network.playToClient(Page.TYPE, StreamCodec.composite(ByteBufCodecs.COMPOUND_TAG, Page::data, Page::new),
             (page, ctx) -> open.accept(page.data()));
     }
 
     private static void tick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
-        if (IceAge.active(p.server)) Winter.observe(p, false);
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        if (p.tickCount % 20 != 0) {
+            if (IceAge.exodus(p.server)) Crossing.touchdown(p);
+            return;
+        }
+        if (IceAge.exodus(p.server)) Crossing.observe(p, false);
+        else if (IceAge.active(p.server)) Winter.observe(p, false);
         else Survey.visit(p);
     }
 
@@ -97,7 +109,7 @@ public final class Expeditions {
                     p.displayClientMessage(text("here", pos.getX(), pos.getY(), pos.getZ()), true);
                     return InteractionResultHolder.success(player.getItemInHand(hand));
                 }
-                CompoundTag view = Winter.observe(p, true);
+                CompoundTag view = IceAge.exodus(p.server) ? Crossing.observe(p, true) : Winter.observe(p, true);
                 if (view != null) PacketDistributor.sendToPlayer(p, new Page(view));
             }
             return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), world.isClientSide);

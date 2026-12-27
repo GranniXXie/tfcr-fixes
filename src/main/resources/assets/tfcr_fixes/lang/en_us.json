@@ -52,5 +52,15 @@
   "tfcr_fixes.smoke.cold": "Cold firepit. Add logs and relight it.",
   "tfcr_fixes.guide.ponder": "Ponder",
   "tfcr_fixes.guide.ponder_tip": "Watch this entry in action. Back returns to this page.",
-  "tfcr_fixes.guide.no_scene": "This scene is missing. Check the scene pack."
+  "tfcr_fixes.guide.no_scene": "This scene is missing. Check the scene pack.",
+  "tfcr_fixes.vine.found": "Found %s",
+  "tfcr_fixes.vine.pos": "Coordinates  %s, %s, %s",
+  "tfcr_fixes.vine.distance": "Distance in blocks  %s",
+  "tfcr_fixes.vine.none": "No grapevines or trellises found nearby.",
+  "tfcr_fixes.vine.partial": "Some chunks haven’t loaded yet. Try again once the terrain appears.",
+  "tfcr_fixes.vine.purple": "a wild purple grapevine",
+  "tfcr_fixes.vine.red": "a wild red grapevine",
+  "tfcr_fixes.vine.white": "a wild white grapevine",
+  "tfcr_fixes.vine.green": "a wild green grapevine",
+  "tfcr_fixes.vine.trellis": "a grapevine trellis"
 }

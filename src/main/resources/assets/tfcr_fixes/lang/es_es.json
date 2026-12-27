@@ -52,5 +52,15 @@
   "tfcr_fixes.smoke.cold": "La hoguera está fría. Añade troncos y vuelve a encenderla.",
   "tfcr_fixes.guide.ponder": "Ver escena",
   "tfcr_fixes.guide.ponder_tip": "Mira la demostración. Al volver, seguirás en esta página.",
-  "tfcr_fixes.guide.no_scene": "Falta la escena. Comprueba el paquete de escenas."
+  "tfcr_fixes.guide.no_scene": "Falta la escena. Comprueba el paquete de escenas.",
+  "tfcr_fixes.vine.found": "Has encontrado %s",
+  "tfcr_fixes.vine.pos": "Coordenadas  %s, %s, %s",
+  "tfcr_fixes.vine.distance": "Distancia en bloques  %s",
+  "tfcr_fixes.vine.none": "No se han encontrado vides ni emparrados cerca.",
+  "tfcr_fixes.vine.partial": "Todavía hay zonas sin cargar. Repite la búsqueda cuando aparezca el terreno.",
+  "tfcr_fixes.vine.purple": "una vid silvestre de uvas moradas",
+  "tfcr_fixes.vine.red": "una vid silvestre de uvas rojas",
+  "tfcr_fixes.vine.white": "una vid silvestre de uvas blancas",
+  "tfcr_fixes.vine.green": "una vid silvestre de uvas verdes",
+  "tfcr_fixes.vine.trellis": "un emparrado"
 }

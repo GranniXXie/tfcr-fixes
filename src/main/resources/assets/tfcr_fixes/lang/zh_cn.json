@@ -52,5 +52,15 @@
   "tfcr_fixes.smoke.cold": "篝火已冷，添原木重新点火",
   "tfcr_fixes.guide.ponder": "查看思索",
   "tfcr_fixes.guide.ponder_tip": "播放本条目的演示，返回后接着看这一页。",
-  "tfcr_fixes.guide.no_scene": "没有找到对应的思索，请检查是否装了场景包。"
+  "tfcr_fixes.guide.no_scene": "没有找到对应的思索，请检查是否装了场景包。",
+  "tfcr_fixes.vine.found": "找到了%s",
+  "tfcr_fixes.vine.pos": "坐标  %s, %s, %s",
+  "tfcr_fixes.vine.distance": "相距 %s 格",
+  "tfcr_fixes.vine.none": "附近没找到葡萄藤或藤架。",
+  "tfcr_fixes.vine.partial": "附近有区块还没加载，等地形出来再找一次。",
+  "tfcr_fixes.vine.purple": "野生紫葡萄藤",
+  "tfcr_fixes.vine.red": "野生红葡萄藤",
+  "tfcr_fixes.vine.white": "野生白葡萄藤",
+  "tfcr_fixes.vine.green": "野生绿葡萄藤",
+  "tfcr_fixes.vine.trellis": "葡萄藤架"
 }

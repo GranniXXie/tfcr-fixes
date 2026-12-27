@@ -4,6 +4,10 @@
   "compatibilityLevel": "JAVA_21",
   "minVersion": "0.8",
   "mixins": [
+    "GrapevineLocatorMixin",
+    "StockpotSyrupMixin",
+    "SnowThermalMeltMixin",
+    "FaradayWearerMixin",
     "SolarDryingMixin",
     "YarnSpanMixin",
     "RackInventoryMixin",
@@ -92,6 +96,9 @@
     "PortableEngineFuelMixin"
   ],
   "client": [
+    "BlueprintBookFitMixin",
+    "GuideTableMixin",
+    "GuideHeadingMixin",
     "RegionPrefetchMixin",
     "MapOverlayMixin",
     "FtbMapRowsMixin",

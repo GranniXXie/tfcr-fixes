@@ -52,5 +52,15 @@
   "tfcr_fixes.smoke.cold": "Костёр остыл. Добавьте брёвна и разожгите его.",
   "tfcr_fixes.guide.ponder": "Посмотреть",
   "tfcr_fixes.guide.ponder_tip": "Посмотрите, как это работает. Кнопка «Назад» вернёт вас на эту страницу.",
-  "tfcr_fixes.guide.no_scene": "Сцена не найдена. Проверьте набор сцен."
+  "tfcr_fixes.guide.no_scene": "Сцена не найдена. Проверьте набор сцен.",
+  "tfcr_fixes.vine.found": "Ближайшая цель — %s",
+  "tfcr_fixes.vine.pos": "Координаты  %s, %s, %s",
+  "tfcr_fixes.vine.distance": "Расстояние в блоках  %s",
+  "tfcr_fixes.vine.none": "Поблизости нет виноградных лоз или шпалер.",
+  "tfcr_fixes.vine.partial": "Часть чанков ещё не загрузилась. Повторите поиск после загрузки.",
+  "tfcr_fixes.vine.purple": "дикая лоза фиолетового винограда",
+  "tfcr_fixes.vine.red": "дикая лоза красного винограда",
+  "tfcr_fixes.vine.white": "дикая лоза белого винограда",
+  "tfcr_fixes.vine.green": "дикая лоза зелёного винограда",
+  "tfcr_fixes.vine.trellis": "шпалера для винограда"
 }

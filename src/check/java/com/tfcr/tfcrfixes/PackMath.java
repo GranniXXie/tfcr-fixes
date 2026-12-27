@@ -1,5 +1,8 @@
 package com.tfcr.tfcrfixes;
 
+import java.io.IOException;
+import java.nio.file.Files;
+
 /** Fast checks independent of a world or rendering device. */
 public final class PackMath {
     private static void require(boolean test, String message) {
@@ -73,10 +76,34 @@ public final class PackMath {
         }
     }
 
-    public static void main(String[] args) throws InterruptedException {
+    private static void holdingHeaders() throws IOException {
+        var dir = Files.createTempDirectory("tfcr-holding-header-");
+        var file = dir.resolve("r.-2.1.slvlr");
+        try {
+            require(!SableHoldingRegions.empty(dir), "unexpected directory");
+            require(SableHoldingRegions.empty(file) && Files.notExists(file), "read must not create a file");
+            for (int size : new int[] {0, 1, 4095, 4096, 4097, 8192}) {
+                Files.write(file, new byte[size]);
+                require(SableHoldingRegions.empty(file) == (size == 4096), "length " + size);
+            }
+            for (int offset : new int[] {0, 3, 2048, 4095}) {
+                var bytes = new byte[4096];
+                bytes[offset] = 1;
+                Files.write(file, bytes);
+                require(!SableHoldingRegions.empty(file), "span at " + offset);
+                require(java.util.Arrays.equals(bytes, Files.readAllBytes(file)), "file changed");
+            }
+        } finally {
+            Files.deleteIfExists(file);
+            Files.deleteIfExists(dir);
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException, IOException {
+        holdingHeaders();
         altitude();
         climate();
         coasts();
-        System.out.println("Flight scale, climate and coastal route checks passed");
+        System.out.println("Holding headers, flight scale, climate and coastal route checks passed");
     }
 }

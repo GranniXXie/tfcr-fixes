@@ -1,0 +1,21 @@
+{
+  "item.tfcr_whistle.bone_whistle": "骨哨",
+  "message.tfcr_whistle.unbound": "手持骨哨，右击自己驯服的马来绑定。",
+  "message.tfcr_whistle.hint": "对空吹哨唤马。潜行对空吹哨解除绑定。",
+  "message.tfcr_whistle.bound": "骨哨已绑定「%s」。",
+  "message.tfcr_whistle.unbound_done": "骨哨已解除绑定。",
+  "message.tfcr_whistle.borrowed": "这支骨哨已认主，只有原主能使用。",
+  "message.tfcr_whistle.wild": "这匹马还没驯服。",
+  "message.tfcr_whistle.ride": "这匹马还没认主。先骑上它，再来绑定。",
+  "message.tfcr_whistle.other": "这匹马已有别的主人。",
+  "message.tfcr_whistle.busy": "人和马都要下船、下车、下鞍，马还得解开缰绳。",
+  "message.tfcr_whistle.claim": "不能从他人的领地带走马匹。",
+  "message.tfcr_whistle.missing": "没找到这匹马。回到上次见它的地方再试。",
+  "message.tfcr_whistle.dimension": "马在另一个维度，哨声传不过去。",
+  "message.tfcr_whistle.waiting": "正在找马，请继续拿着这支骨哨。",
+  "message.tfcr_whistle.cooldown": "还要等 %s 秒才能远距离召回。",
+  "message.tfcr_whistle.path": "马找不到路。走近些，在开阔处再试。",
+  "message.tfcr_whistle.coming": "马应了一声。",
+  "message.tfcr_whistle.unsafe": "附近没有安全落脚处，找块平坦的空地再吹哨。",
+  "message.tfcr_whistle.arrived": "马回到你身边了。"
+}

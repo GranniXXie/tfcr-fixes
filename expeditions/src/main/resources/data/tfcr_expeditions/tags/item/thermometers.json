@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "tfc:thermometer",
-    "cold_sweat:thermometer",
-    "create_avionics:thermometer"
-  ]
-}

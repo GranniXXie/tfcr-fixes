@@ -1,0 +1,11 @@
+{
+  "tfcr_timepage.open": "Days left",
+  "tfcr_timepage.back": "Calendar",
+  "tfcr_timepage.days": "days left",
+  "tfcr_timepage.one_day": "day left",
+  "tfcr_timepage.under_day": "< 1 day",
+  "tfcr_timepage.arrived": "Due",
+  "tfcr_timepage.today": "Today",
+  "tfcr_timepage.due": "Due date",
+  "tfcr_timepage.read": "%1$s %2$s. Today %3$s. Due date %4$s."
+}

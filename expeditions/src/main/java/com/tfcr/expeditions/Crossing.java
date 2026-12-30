@@ -4,7 +4,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -21,13 +20,13 @@ import static com.tfcr.expeditions.WinterClock.*;
 final class Crossing {
     private static final String KEY = "tfcr_expeditions.crossing_v1";
     static final String[] GOALS = {"forecast", "hearth", "steel", "oxygen", "orbit", "landing", "sow", "harvest"};
-    private static final ResourceLocation MOON = ResourceLocation.parse("rocketnautics:moon");
+    static final ResourceLocation MOON = ResourceLocation.parse("rocketnautics:moon");
     private static final ResourceLocation SPACE = ResourceLocation.parse("rocketnautics:deep_space");
     // This spelling is the registry key in Create 6.0.10.
     private static final ResourceLocation AIR = ResourceLocation.parse("create:banktank_air");
     private static final Map<ServerPlayer, Run> RUNS = new WeakHashMap<>();
     private static final class Run {
-        int shelter, notice = -1;
+        int shelter;
         boolean loaded;
     }
     static boolean escaped(ServerPlayer player) { return Survey.record(player, KEY).getBoolean("early"); }
@@ -65,54 +64,20 @@ final class Crossing {
         d.putInt("stamps", bits | (1 << i));
         Survey.save(p, KEY, d);
         Survey.award(p, "crossing/" + GOALS[i]);
-        p.displayClientMessage(text("stamp", text("last.title." + i)), true);
         p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, .8f, .84f + i * .07f);
-    }
-
-    private static Component forecast(long tick) {
-        return text("last.report", remaining(tick), Math.round(penalty(tick)));
-    }
-
-    private static int remaining(long tick) {
-        return (int)Math.max(0, (LIMIT - tick + DAY - 1) / DAY);
     }
 
     // A landing in the last second counts too. Check only players on the Moon.
     static void touchdown(ServerPlayer p) {
         if (p.level().dimension().location().equals(MOON) && elapsed() < LIMIT &&
-                !escaped(p) && Survey.ground(p)) observe(p, false);
+                !escaped(p) && Survey.ground(p)) observe(p);
     }
 
-    // Only a handful of transmissions. Sleeping through one reports the current stage.
-    private static void radio(ServerPlayer p, Run run, long tick, boolean safe) {
-        if (safe) return;
-        long left = LIMIT - tick;
-        int phase = left <= 0 ? 9 : left <= 1_000 ? 8 : left <= 6_000 ? 7 : left <= 12_000 ? 6
-                : left <= DAY ? 5 : tick >= 324 * DAY ? 4 : tick >= 288 * DAY ? 3
-                : tick >= 180 * DAY ? 2 : tick >= 90 * DAY ? 1 : 0;
-        if (run.notice == phase) return;
-        run.notice = phase;
-        if (phase == 9) {
-            p.sendSystemMessage(text("last.over"));
-        } else if (phase >= 5) {
-            p.sendSystemMessage(text("last.call", countdown(tick)));
-        } else {
-            if (phase > 0) p.sendSystemMessage(text("last.dispatch." + phase));
-            p.sendSystemMessage(forecast(tick));
-        }
-    }
-
-    private static String countdown(long tick) {
-        long minutes = (Math.clamp(LIMIT - tick, 0L, DAY) * 60L + 999) / 1000L;
-        return minutes / 60 + ":" + (minutes % 60 < 10 ? "0" : "") + minutes % 60;
-    }
-
-    static CompoundTag observe(ServerPlayer p, boolean opened) {
+    static void observe(ServerPlayer p) {
         if (p instanceof FakePlayer || !p.isAlive() || p.gameMode.getGameModeForPlayer() != net.minecraft.world.level.GameType.SURVIVAL) {
-            if (opened) p.displayClientMessage(text("last.survival"), true);
             leave(p);
             Winter.leave(p);
-            return null;
+            return;
         }
         var dim = p.level().dimension();
         boolean earth = dim == Level.OVERWORLD;
@@ -122,22 +87,22 @@ final class Crossing {
         var d = Survey.record(p, KEY);
         int bits = d.getInt("stamps");
         long tick = elapsed();
-        if (!opened && Whiteout.check(p, tick)) return null;
+        if (Whiteout.check(p, tick)) return;
         if (!d.getBoolean("supplied") && tick < LIMIT) {
             d.putBoolean("supplied", true);
             Survey.save(p, KEY, d);
             Winter.issue(p);
-            p.sendSystemMessage(text("last.intro"));
         }
-        radio(p, run, tick, !earth && d.getBoolean("early"));
         if (!run.loaded) {
             run.loaded = true;
             for (int i=0; i<GOALS.length; ++i)
                 if ((bits & (1 << i)) != 0) Survey.award(p, "crossing/" + GOALS[i]);
             if (d.getBoolean("early")) Survey.award(p, "crossing/before_winter");
         }
-        if (opened) mark(p,d,0);
-        if (earth && !opened && tick < LIMIT) {
+        // Link progress to server-observed actions. No manual book click or team command.
+        if ((bits & 1) == 0) mark(p, d, 0);
+        if ((bits & 8) == 0 && supplied(p) && Outfit.hasMeals(p)) mark(p, d, 3);
+        if (earth && tick < LIMIT) {
             int room = Camp.inspect(p.serverLevel(), p.blockPosition());
             Winter.charge(p, room);
             if ((bits & 2) == 0) {
@@ -154,13 +119,13 @@ final class Crossing {
             Winter.give(p,"minecraft:netherite_upgrade_smithing_template",1);
             p.sendSystemMessage(text("last.parcel"));
         }
-        if (!opened && tick < LIMIT && (orbit || moon) && (bits & 16) == 0) mark(p,d,4);
-        if (!opened && moon && (bits & 32) == 0 && !d.contains("landed") && Survey.ground(p)) {
+        if (tick < LIMIT && (orbit || moon) && (bits & 16) == 0) mark(p,d,4);
+        if (moon && (bits & 32) == 0 && !d.contains("landed") && Survey.ground(p)) {
             if (tick >= LIMIT) {
                 d.putLong("landed", tick);
                 Survey.save(p, KEY, d);
                 p.sendSystemMessage(text("last.late", 1 + tick / DAY));
-                return null;
+                return;
             }
             d.putLong("landed", tick);
             d.putBoolean("early", true);
@@ -169,32 +134,18 @@ final class Crossing {
             p.setRespawnPosition(p.level().dimension(), p.blockPosition(), p.getYRot(), true, true);
             p.sendSystemMessage(text("last.landed", 1 + tick / DAY));
         }
-        if (!opened) return null;
-        boolean air = supplied(p);
-        int meals = Outfit.inspect(p).portions();
-        if (air && meals >= 4) mark(p,d,3);
-        if (moon && d.getBoolean("early") && p.isShiftKeyDown() && (d.getInt("stamps") & 32) != 0) {
-            int action = MoonPlot.use(p, d, tick);
-            if (action != 0) {
-                Survey.save(p, KEY, d);
-                if (action == 6 || action == 7) mark(p,d,action);
-                if (action == 6) p.setRespawnPosition(p.level().dimension(), p.blockPosition(), p.getYRot(), true, true);
-            }
-        }
-        var view = d.copy();
-        view.putBoolean("last", true);
-        view.putInt("clock", Survey.hour());
-        view.putInt("remaining", remaining(tick));
-        if (remaining(tick) == 1) view.putString("deadline", countdown(tick));
-        view.putInt("loss", Math.round(penalty(tick) * 10));
-        view.putInt("temperature", Math.round(Survey.temperature(p) * 10));
-        view.putInt("progress", run.shelter);
-        view.putInt("portions", meals);
-        view.putBoolean("air", air);
-        view.putBoolean("moon", moon);
-        view.putInt("hours", MoonPlot.hoursLeft(d,tick));
-        view.putInt("stage", Integer.bitCount(d.getInt("stamps")));
-        return view;
     }
+
+    static void tend(ServerPlayer p) {
+        var record = Survey.record(p, KEY);
+        if (!record.getBoolean("early") || (record.getInt("stamps") & 32) == 0) return;
+        int action = MoonPlot.use(p, record, elapsed());
+        if (action != 6 && action != 7) return;
+        // Harvest cycles continue after the first advancement, so persist even if already marked.
+        Survey.save(p, KEY, record);
+        mark(p, record, action);
+        if (action == 6) p.setRespawnPosition(p.level().dimension(), p.blockPosition(), p.getYRot(), true, true);
+    }
+
     private Crossing() {}
 }

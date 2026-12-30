@@ -1,0 +1,21 @@
+{
+  "item.tfcr_whistle.bone_whistle": "Silbato de hueso",
+  "message.tfcr_whistle.unbound": "Usa el silbato con tu caballo domado para vincularlo.",
+  "message.tfcr_whistle.hint": "Úsalo al aire para llamar al caballo. Agáchate y úsalo al aire para quitar el vínculo.",
+  "message.tfcr_whistle.bound": "Silbato vinculado a %s.",
+  "message.tfcr_whistle.unbound_done": "Vínculo eliminado.",
+  "message.tfcr_whistle.borrowed": "Solo el dueño de este silbato puede usarlo.",
+  "message.tfcr_whistle.wild": "Este caballo aún es salvaje.",
+  "message.tfcr_whistle.ride": "Este caballo aún no tiene dueño. Móntalo antes de vincularlo.",
+  "message.tfcr_whistle.other": "Este caballo pertenece a otra persona.",
+  "message.tfcr_whistle.busy": "Desmonta y baja del barco. El caballo debe estar sin jinete, vehículo ni rienda.",
+  "message.tfcr_whistle.claim": "No puedes llamar al caballo desde un terreno ajeno.",
+  "message.tfcr_whistle.missing": "No se ha encontrado al caballo. Inténtalo donde lo viste por última vez.",
+  "message.tfcr_whistle.dimension": "Tu caballo está en otra dimensión.",
+  "message.tfcr_whistle.waiting": "Buscando a tu caballo. Mantén el silbato en la mano.",
+  "message.tfcr_whistle.cooldown": "Espera %s segundos para volver a llamarlo desde lejos.",
+  "message.tfcr_whistle.path": "El caballo no encuentra el camino. Acércate e inténtalo en un lugar despejado.",
+  "message.tfcr_whistle.coming": "Tu caballo responde con un relincho.",
+  "message.tfcr_whistle.unsafe": "No hay un lugar seguro cerca. Busca un terreno llano y despejado.",
+  "message.tfcr_whistle.arrived": "Tu caballo ha vuelto."
+}

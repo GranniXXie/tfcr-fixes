@@ -1,0 +1,51 @@
+{
+  "libraries": {
+    "net/neoforged/neoforge/21.1.268/neoforge-21.1.268-client.jar": "374997701b28d3c9374d5dd5fa8bdd96e4143a6786ccba660246b4451a0be23d",
+    "net/neoforged/neoforge/21.1.268/neoforge-21.1.268-universal.jar": "e6fcccbf378ebe0c8a400292f92f5308429ec18b620a024e5eb3a8801f5e43d5",
+    "net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar": "a649bd3ce77f122d0f83ae1b37b4b303e662470f928b9bee5fbc76580805ffd4",
+    "net/neoforged/fancymodloader/loader/4.0.45/loader-4.0.45.jar": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4",
+    "net/neoforged/bus/8.0.5/bus-8.0.5.jar": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a",
+    "net/neoforged/mergetool/2.0.0/mergetool-2.0.0-api.jar": "0260881294d8b218afe3d673f084d3745a55c28b35205d07d5e62d7f22202a00",
+    "org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar": "91172bc294d6eab02fc9f45f4ea01fd0e418962d128cf489abea7b6957d988ee",
+    "org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar": "0818930dc8d7debb403204611691da58e49d42c50b6ffcfdce02dadb7c3c2b6c",
+    "com/google/code/gson/gson/2.10.1/gson-2.10.1.jar": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+    "com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar": "bc65dea7cfd9e4dacf8419d8af0e741655857d27885bb35d943d7187fc3a8fce",
+    "it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar": "b5543ee08d062d551cf0a5c9bc0fb70588b0382079029ba48941fa9c9be8a5d4",
+    "com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar": "ffc138bc2596c291781b0d5e211ccac51f0f2345f27fc2742f335cedf7e2870d",
+    "com/mojang/logging/1.2.7/logging-1.2.7.jar": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c",
+    "com/mojang/authlib/6.0.54/authlib-6.0.54.jar": "319ea7b53b5e52f62ad3e2b81e9db7f0751240edac548bd74f5f19e35dc21a3b",
+    "com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar": "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75",
+    "org/ow2/asm/asm/9.10.1/asm-9.10.1.jar": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+    "org/ow2/asm/asm-tree/9.10.1/asm-tree-9.10.1.jar": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b",
+    "org/joml/joml/1.10.5/joml-1.10.5.jar": "cac9f22f83a7aa33eebda73c16ff5261e3cb4911b6bafcf4c79ea486099d0c9a",
+    "org/lwjgl/lwjgl-glfw/3.3.3/lwjgl-glfw-3.3.3.jar": "bedc757fd2b1b255146db26b74b9cbd1fcf5644b89b47b104fa721c741604259",
+    "net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar": "921a2ca066d82d15d2939efd5eb22754e308db74b1e4277130a76625c3638dfd",
+    "io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar": "a8aca0c8e9347acc75c885ecc749195d9775369aa520b9276f2d1128210a6c17",
+    "io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar": "a4393f5b395486cc74d0325c9b41311abb9513ba0fd7ef8cf46e9345c3bffbea",
+    "io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar": "197fd2d6c6b4afe677d9e95bf2e36b49a0bcabdfce0583683fb73f29a3f5a407",
+    "io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar": "bcc96737a0f912fcf031cf8c45ebda352a90a40437db0832caad3d5a63618b38"
+  },
+  "mods": {
+    "tfcr-fixes-1.8.18.jar": "deee50d5e88f57a821f50f3f6c8fcebf330f9917fd4fe34f7552d0c11e394b50",
+    "TFC-Real-World-NeoForge-1.21.1-4.2.3.jar": "70517d1241e10d07f0a63b91b208ea2daa7d9919ea1d109b88349c440ce7ea7b",
+    "firmalifehardcore-neoforge-0.3.4-beta-tfc4.2.16-fix.jar": "1453158acd3438e2cdc1ad6a6bd54dafb72ba2ee29a98e41a909949f5d958a53",
+    "Firmalife-NeoForge-1.21.1-3.0.16.jar": "1c632109b408f9a0b39a637a56f235fe5fef53de81fa57bca0be1e1c9436286c",
+    "ColdSweat-2.4.5.jar": "94998dcaa29fe02ef1c610b775c0134ecece4249271773af216be6c8ff0c0f17",
+    "architectury-13.0.11-neoforge.jar": "9cc92f2c09533fc5482c60f993bd891c655a0e32b637037cdcb7c2b23adedeeb",
+    "ftb-teams-neoforge-2101.1.12.jar": "b3f33436070b7ae4a706280561f1d2f1d1eb1a089cb13ec9851e99646165aed2",
+    "ftb-library-neoforge-2101.1.41.jar": "c77728d73d363f50736c0e1ef071fd32f9743883e9352684737f352fcc042a7a",
+    "ftb-quests-neoforge-2101.1.42.jar": "06457189752ba30e68580fd5052f3bf9628d4b9089c460bee05263800b705797",
+    "sable-neoforge-1.21.1-2.0.7.jar": "ab8727c58c190263d93c7b2b1f0e2fb0a541a1905ad3b3e999a5c254ee2b7716",
+    "ftb-chunks-neoforge-2101.1.25.jar": "9b6d970fbffd59a1ba39f167bd0561390e526e19dcc2055e3acdd4a5292bb25b",
+    "sodium-neoforge-0.8.15-mc1.21.1.jar": "2cb5842101f43d21ebeaa03dc0cf3cd5c88e3893306d00431f276ddfa599bb9a",
+    "simurail-0.1.11-mc1.21.1.jar": "57508304abee6730fa75df83c4209732ec0894747364870eac5572a800f046b1",
+    "tfc-field-butchery-1.21.1-0.1.0-beta-gpl.jar": "c09a97579d6d5687db8056929a00d9009aa8476f70ae7dbcd90697cb162ef598",
+    "kaleidoscopecookery-1.7.0-neoforge-mc1.21.1.jar": "49f61b54e38298d90bccd22d23af4ae2a43a5c260c97f2c90941845f11bd0aff",
+    "ktfcc-1.4.1-1.21.1.jar": "53ac6ac01d98adac6d47106c8777ef439ab4369e09832ba03259dbc572e68762",
+    "TerraFirmaCraft-NeoForge-1.21.1-4.2.17.jar": "f28e36c880f4b23abd9b7929d36be5c2feae944ccdcc4d2f11f291b51a5c6c2f"
+  },
+  "access": {
+    "net/minecraft/world/level/GameRules.class": "1dcf80f62206663e1587d5a7403af0f5d115527158305f12a78fd8ff3f9e6045",
+    "net/minecraft/world/level/GameRules$BooleanValue.class": "5d454a4be82c9f11e20c4cb51ccf10d71d316988d8cce62f6d694c862a587090"
+  }
+}

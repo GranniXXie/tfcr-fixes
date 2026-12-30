@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.tfcr.leaftint.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["Capture", "Preserve"]
+}

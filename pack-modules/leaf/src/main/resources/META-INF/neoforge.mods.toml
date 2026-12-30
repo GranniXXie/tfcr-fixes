@@ -1,0 +1,31 @@
+modLoader="lowcodefml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="tfcr_leaf"
+version="1.0.0"
+displayName="TFCR Leaf Compatibility"
+displayTest="IGNORE_ALL_VERSION"
+description="Client-only Opticores 1.1.1 and Sodium 0.8.15 leaf compatibility for TFCR."
+[[mixins]]
+config="tfcr_leaf.mixins.json"
+[[dependencies.tfcr_leaf]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+side="CLIENT"
+[[dependencies.tfcr_leaf]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268]"
+side="CLIENT"
+[[dependencies.tfcr_leaf]]
+modId="opticores"
+type="required"
+versionRange="[1.1.1+1.21.x]"
+side="CLIENT"
+[[dependencies.tfcr_leaf]]
+modId="sodium"
+type="required"
+versionRange="[0.8.15+mc1.21.1]"
+side="CLIENT"

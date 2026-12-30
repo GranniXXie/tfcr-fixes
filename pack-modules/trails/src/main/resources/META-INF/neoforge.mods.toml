@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later AND MIT"
+
+[[mods]]
+modId="tfcr_trails"
+version="0.1.1"
+displayName="TFCR Trails"
+description="Server-authoritative TFC animal tracking experiment for TFCR2. Includes adaptations of Wildlands by 16zk."
+[[mixins]]
+config="tfcr_trails.mixins.json"
+
+[[dependencies.tfcr_trails]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tfcr_trails]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.tfcr_trails]]
+modId="tfc"
+type="required"
+versionRange="[4.2.16,4.2.18)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.tfcr_trails]]
+modId="tfcbutchery"
+type="required"
+versionRange="[0.1.0-beta]"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,11 @@
+{
+  "tfcr_timepage.open": "Срок",
+  "tfcr_timepage.back": "Календарь",
+  "tfcr_timepage.days": "Дней до срока",
+  "tfcr_timepage.one_day": "Один день",
+  "tfcr_timepage.under_day": "Меньше суток",
+  "tfcr_timepage.arrived": "Срок истёк",
+  "tfcr_timepage.today": "Сегодня",
+  "tfcr_timepage.due": "Назначено на",
+  "tfcr_timepage.read": "%2$s. Остаток в днях %1$s. Сегодня %3$s. Срок %4$s."
+}

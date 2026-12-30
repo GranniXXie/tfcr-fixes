@@ -1,0 +1,7 @@
+# Pin the resource bytes used by the small reproducible builds.
+expeditions/src/main/** text eol=lf
+pack-modules/** text eol=lf
+expeditions/src/main/**/*.png binary
+pack-modules/**/*.png binary
+pack-modules/**/MANIFEST.MF -text whitespace=cr-at-eol
+pack-modules/trails/src/main/resources/assets/tfcr_trails/lang/*.json -text whitespace=cr-at-eol

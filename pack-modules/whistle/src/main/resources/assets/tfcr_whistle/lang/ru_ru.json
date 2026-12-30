@@ -1,0 +1,21 @@
+{
+  "item.tfcr_whistle.bone_whistle": "Костяной свисток",
+  "message.tfcr_whistle.unbound": "Нажмите ПКМ по своей приручённой лошади, держа свисток.",
+  "message.tfcr_whistle.hint": "Свистните в воздух, чтобы позвать лошадь. Присядьте и свистните, чтобы снять привязку.",
+  "message.tfcr_whistle.bound": "Свисток привязан к лошади %s.",
+  "message.tfcr_whistle.unbound_done": "Привязка снята.",
+  "message.tfcr_whistle.borrowed": "Этим свистком может пользоваться только владелец.",
+  "message.tfcr_whistle.wild": "Эта лошадь ещё не приручена.",
+  "message.tfcr_whistle.ride": "У лошади пока нет хозяина. Сначала сядьте на неё, затем привяжите свисток.",
+  "message.tfcr_whistle.other": "У этой лошади другой хозяин.",
+  "message.tfcr_whistle.busy": "Спешьтесь и сойдите с судна. Освободите лошадь от всадника, транспорта и поводка.",
+  "message.tfcr_whistle.claim": "Нельзя увести лошадь с чужой территории.",
+  "message.tfcr_whistle.missing": "Лошадь не найдена. Попробуйте там, где видели её в последний раз.",
+  "message.tfcr_whistle.dimension": "Ваша лошадь в другом измерении.",
+  "message.tfcr_whistle.waiting": "Ищем лошадь. Держите свисток в руке.",
+  "message.tfcr_whistle.cooldown": "До следующего дальнего призыва осталось %s с.",
+  "message.tfcr_whistle.path": "Лошадь не находит путь. Подойдите ближе и попробуйте на открытом месте.",
+  "message.tfcr_whistle.coming": "Лошадь ответила ржанием.",
+  "message.tfcr_whistle.unsafe": "Рядом нет безопасного места. Попробуйте на ровной открытой площадке.",
+  "message.tfcr_whistle.arrived": "Лошадь вернулась к вам."
+}

@@ -1,0 +1,10 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="MIT"
+[[mods]]
+modId="tfcr_jeicache"
+version="1.0.0"
+displayName="TFCR JEI Cache Compatibility"
+description="Skip the outdated AllTheLeaks recipe transfer cache accessor on JEI 19.76.1.484."
+[[mixins]]
+config="tfcr_jeicache.mixins.json"

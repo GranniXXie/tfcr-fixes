@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="tfcr_expeditions"
-version="1.1.0"
+version="1.1.7"
 displayName="TFCR Expeditions"
 authors="TFCR Team"
-description="Polar fieldwork, cold-weather survival and world-specific quest lines for TerraFirma Rebirth."
+description="World-wide story calendar, survival progression and lunar cultivation for TerraFirma Rebirth."
 
 [[dependencies.tfcr_expeditions]]
 modId="neoforge"

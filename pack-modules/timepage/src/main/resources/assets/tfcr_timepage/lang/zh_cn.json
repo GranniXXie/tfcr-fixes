@@ -1,0 +1,11 @@
+{
+  "tfcr_timepage.open": "余日",
+  "tfcr_timepage.back": "日历",
+  "tfcr_timepage.days": "剩余天数",
+  "tfcr_timepage.one_day": "剩余天数",
+  "tfcr_timepage.under_day": "不足一天",
+  "tfcr_timepage.arrived": "已到期",
+  "tfcr_timepage.today": "今天",
+  "tfcr_timepage.due": "预定日期",
+  "tfcr_timepage.read": "%1$s，%2$s。今天 %3$s，预定日期 %4$s。"
+}

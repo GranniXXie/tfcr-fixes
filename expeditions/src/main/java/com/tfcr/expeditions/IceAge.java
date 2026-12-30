@@ -9,15 +9,15 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /** Vanilla copies the rule with level settings and serializes it in level.dat.
- * Resolve it before FTB creates its quest index. No profile-wide preference. */
+ * The rule belongs to the save and is edited through the permission-checked server command. */
 public final class IceAge {
     private static volatile WeakReference<MinecraftServer> owner = new WeakReference<>(null);
     private static volatile boolean enabled;
-    private static volatile boolean local, escape;
+    private static volatile boolean local;
     private static volatile long clientOrigin = WinterClock.NONE;
 
     public static final GameRules.Key<GameRules.BooleanValue> RULE = GameRules.register(
-        "tfcrIceAge", GameRules.Category.MISC, GameRules.BooleanValue.create(false, IceAge::lock));
+        "tfcrIceAge", GameRules.Category.MISC, GameRules.BooleanValue.create(true, IceAge::lock));
 
     private static void lock(MinecraftServer server, GameRules.BooleanValue value) {
         if (server != null && owner.refersTo(server) && value.get() != enabled) value.set(enabled, null);
@@ -27,16 +27,28 @@ public final class IceAge {
         MinecraftServer server = event.getServer();
         var rule = server.getWorldData().getGameRules().getRule(RULE);
         if (server.isDedicatedServer() && !server.getWorldData().overworldData().isInitialized()
-                && Boolean.getBoolean("tfcr.iceAge")) rule.set(true, null);
+                && System.getProperty("tfcr.iceAge") != null) rule.set(Boolean.getBoolean("tfcr.iceAge"), null);
         enabled = rule.get();
-        escape = enabled && (!server.getWorldData().overworldData().isInitialized() || WinterClock.hasRun(server));
         owner = new WeakReference<>(server);
+    }
+
+    static void select(MinecraftServer server, boolean story) {
+        if (!owner.refersTo(server) || enabled == story) return;
+        if (story) WinterClock.resume(server, true);
+        else WinterClock.pause();
+        enabled = story;
+        server.getWorldData().getGameRules().getRule(RULE).set(story, null);
+        for (var player : server.getPlayerList().getPlayers()) {
+            Winter.leave(player);
+            Crossing.leave(player);
+            Expeditions.sendSeason(player);
+        }
     }
 
     static void stopped(ServerStoppedEvent event) {
         if (owner.refersTo(event.getServer())) {
             owner.clear();
-            enabled = escape = false;
+            enabled = false;
             WinterClock.clear();
         }
     }
@@ -46,7 +58,11 @@ public final class IceAge {
     }
 
     public static boolean exodus(MinecraftServer server) {
-        return server != null && owner.refersTo(server) && escape;
+        return server != null && owner.refersTo(server) && enabled;
+    }
+
+    public static boolean storyVisible() {
+        return local && clientOrigin != WinterClock.NONE;
     }
 
     public static long elapsed() { return WinterClock.elapsed(); }
@@ -56,24 +72,14 @@ public final class IceAge {
         local = value;
     }
 
-    public static boolean front(long ticks) {
-        return Math.floorMod(Math.floorDiv(ticks, 24000L), 6) == 5;
-    }
-
-    public static int untilFront(long ticks) {
-        return 5 - Math.floorMod(Math.floorDiv(ticks, 24000L), 6);
-    }
-
     /** Leave annual averages, spawn validity, geology, other dimensions alone. */
     public static float reduce(float temperature, LevelReader reader, int y, long ticks) {
         if (!(reader instanceof Level level) || level.dimension() != Level.OVERWORLD
                 || !(level.isClientSide ? local : enabled)) return temperature;
         float scale = Math.clamp(y / 63f, 0f, 1f);
         long origin = level.isClientSide ? clientOrigin : WinterClock.origin();
-        if (origin != WinterClock.NONE)
-            return temperature - WinterClock.penalty(ticks - origin, scale);
-        if (!level.isClientSide && escape) return temperature;
-        return temperature - (front(ticks) ? 22f : 16f) * scale;
+        // Startup has no synchronized origin yet. Never apply the retired fixed cold spell.
+        return origin == WinterClock.NONE ? temperature : temperature - WinterClock.penalty(ticks - origin, scale);
     }
 
     public static boolean sealed(net.minecraft.world.level.LevelAccessor world) {

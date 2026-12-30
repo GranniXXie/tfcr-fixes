@@ -1,0 +1,16 @@
+{
+  "tfcr_trails.track": "Следы · %1$s (%2$s) · На %3$s. %4$s",
+  "tfcr_trails.blood": "Кровь · %1$s (%2$s) · На %3$s. %4$s",
+  "tfcr_trails.size.0": "средний размер",
+  "tfcr_trails.size.1": "малый размер",
+  "tfcr_trails.size.2": "птица",
+  "tfcr_trails.size.3": "крупный зверь",
+  "tfcr_trails.age.0": "Свежий след.",
+  "tfcr_trails.age.1": "Ещё хорошо видно.",
+  "tfcr_trails.age.2": "След бледнеет.",
+  "tfcr_trails.age.3": "Едва видно.",
+  "tfcr_trails.dir.east": "восток",
+  "tfcr_trails.dir.south": "юг",
+  "tfcr_trails.dir.west": "запад",
+  "tfcr_trails.dir.north": "север"
+}

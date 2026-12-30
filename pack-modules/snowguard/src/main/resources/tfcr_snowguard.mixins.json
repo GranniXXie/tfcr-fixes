@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_21",
+  "package": "tfcr.snowguard.mixin",
+  "client": ["ClientMaps", "PrepareChunk"],
+  "injectors": {"defaultRequire": 1}
+}

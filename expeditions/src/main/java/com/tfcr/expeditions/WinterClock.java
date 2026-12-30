@@ -5,11 +5,8 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-
-import java.nio.file.Files;
 
 /** One clock for the whole save. The calendar starts partway through the first TFC year. */
 final class WinterClock extends SavedData {
@@ -20,18 +17,27 @@ final class WinterClock extends SavedData {
     private long last, spent;
     private boolean started;
 
-    static boolean hasRun(MinecraftServer server) {
-        return Files.isRegularFile(server.getWorldPath(LevelResource.ROOT).resolve("data/" + NAME + ".dat"));
-    }
-
     static void start(ServerStartedEvent e) {
         var server = e.getServer();
         if (!IceAge.exodus(server)) return;
+        resume(server, false);
+    }
+
+    // A fresh start with the rule enabled still counts sleep and the last active interval.
+    // Resuming a paused save must discard the ordinary-mode calendar interval instead.
+    static void resume(MinecraftServer server, boolean wasPaused) {
         Calendars.SERVER.setPlayersLoggedOn(!server.getPlayerList().getPlayers().isEmpty());
         var storage = server.overworld().getDataStorage();
         state = storage.computeIfAbsent(new SavedData.Factory<>(WinterClock::new, WinterClock::load), NAME);
+        if (wasPaused) state.started = false;
         state.observe(Calendars.SERVER.getCalendarTicks());
         state.setDirty();
+    }
+
+    static void pause() {
+        if (state != null) state.observe(Calendars.SERVER.getCalendarTicks());
+        // SavedData still owns the accumulated time and will persist it on the next save.
+        clear();
     }
 
     private static WinterClock load(CompoundTag tag, HolderLookup.Provider provider) {

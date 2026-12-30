@@ -1,0 +1,11 @@
+{
+  "tfcr_timepage.open": "Plazo",
+  "tfcr_timepage.back": "Volver",
+  "tfcr_timepage.days": "días más",
+  "tfcr_timepage.one_day": "día más",
+  "tfcr_timepage.under_day": "< 1 día",
+  "tfcr_timepage.arrived": "Venció",
+  "tfcr_timepage.today": "Hoy",
+  "tfcr_timepage.due": "Fecha prevista",
+  "tfcr_timepage.read": "%1$s %2$s. Hoy %3$s. Fecha prevista %4$s."
+}

@@ -1,0 +1,16 @@
+{
+  "tfcr_trails.track": "%1$s的脚印（%2$s），往%3$s走了。%4$s",
+  "tfcr_trails.blood": "%1$s的血迹（%2$s），一路往%3$s。%4$s",
+  "tfcr_trails.size.0": "中型",
+  "tfcr_trails.size.1": "小型",
+  "tfcr_trails.size.2": "鸟类",
+  "tfcr_trails.size.3": "大型",
+  "tfcr_trails.age.0": "刚留下的。",
+  "tfcr_trails.age.1": "还很清楚。",
+  "tfcr_trails.age.2": "有一阵子了。",
+  "tfcr_trails.age.3": "快看不清了。",
+  "tfcr_trails.dir.east": "东",
+  "tfcr_trails.dir.south": "南",
+  "tfcr_trails.dir.west": "西",
+  "tfcr_trails.dir.north": "北"
+}

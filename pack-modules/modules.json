@@ -1,0 +1,47 @@
+{
+  "expeditions": {
+    "filename": "tfcr-expeditions-1.1.7.jar",
+    "license": "MIT",
+    "sha256": "0eb8fce384cba276e337be08a38c5f6a182e6942d5a467380e335dff44b0d371"
+  },
+  "jei-cache": {
+    "filename": "tfcr-jei-cache-1.0.0.jar",
+    "license": "MIT",
+    "sha256": "9d49e6b219bf206bb91e9db261c5e6ccdd241e4dccaaf8b5b9b41f2fe40a2f54"
+  },
+  "leaf": {
+    "filename": "tfcr-leaf-1.0.0.jar",
+    "license": "MIT",
+    "sha256": "44326d41d5caf3e41f2105e9a0033bd983f53ab4cf29650acfbc5616c467c2c4"
+  },
+  "leaf-tint": {
+    "filename": "tfcr-leaf-tint-1.0.0.jar",
+    "license": "All Rights Reserved",
+    "sha256": "9f7168ee5a431721db64f1e9e5f9d3405d21735ab8b412b6f29581bb864a20ce"
+  },
+  "snowguard": {
+    "filename": "tfcr-snowguard-1.0.0.jar",
+    "license": "All Rights Reserved",
+    "sha256": "7e6a61fa09ec13d09e1df6fb4d7f3ef7747c85b306fe57e8513b1e3bfa4919d2"
+  },
+  "timepage": {
+    "filename": "tfcr-timepage-0.1.0.jar",
+    "license": "All Rights Reserved",
+    "sha256": "fe9af91bce368ef48fc9db21eb39779be9ceb51df5c38e17075567c3bc381e63"
+  },
+  "trails": {
+    "filename": "tfcr-trails-0.1.1-neoforge-1.21.1.jar",
+    "license": "GPL-3.0-or-later AND MIT",
+    "sha256": "d5752ab02ed1bd09df773443376dc5b7470772f90d85d249954021bbd548f05a"
+  },
+  "whistle": {
+    "filename": "tfcr-whistle-0.1.1-neoforge-1.21.1.jar",
+    "license": "All Rights Reserved",
+    "sha256": "88a4961d3e9cf0d3db7cc63e922934dd6a8c737f50e1f8ae8b0828e811e49df7"
+  },
+  "wok": {
+    "filename": "tfcr-wok-fix-1.0.0.jar",
+    "license": "All Rights Reserved",
+    "sha256": "2501c6183c92f4f1b1b865ee83413202295d220f7eeb2f76197c9ef99929a40c"
+  }
+}

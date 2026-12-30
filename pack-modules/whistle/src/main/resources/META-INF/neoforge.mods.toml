@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tfcr_whistle"
+version="0.1.1"
+displayName="TFCR Bone Whistle"
+description="Call your own TFC horse with a bone whistle."
+
+[[dependencies.tfcr_whistle]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tfcr_whistle]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tfcr_whistle]]
+modId="tfc"
+type="required"
+versionRange="[4.2.16,4.2.18)"
+ordering="AFTER"
+side="BOTH"

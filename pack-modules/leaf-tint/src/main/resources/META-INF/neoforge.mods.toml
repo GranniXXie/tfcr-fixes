@@ -1,0 +1,12 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tfcr_leaf_tint"
+version="1.0.0"
+displayName="TFCR Canopy"
+description="Preserve seasonal TerraFirmaCraft tree colours during distant model baking."
+
+[[mixins]]
+config="tfcr_leaf_tint.mixins.json"

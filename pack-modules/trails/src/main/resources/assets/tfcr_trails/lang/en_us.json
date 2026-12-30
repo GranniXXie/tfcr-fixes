@@ -1,0 +1,16 @@
+{
+  "tfcr_trails.track": "%1$s tracks (%2$s) · Heading %3$s. %4$s",
+  "tfcr_trails.blood": "%1$s blood trail (%2$s) · Leads %3$s. %4$s",
+  "tfcr_trails.size.0": "medium",
+  "tfcr_trails.size.1": "small",
+  "tfcr_trails.size.2": "bird",
+  "tfcr_trails.size.3": "large",
+  "tfcr_trails.age.0": "Fresh.",
+  "tfcr_trails.age.1": "Still clear.",
+  "tfcr_trails.age.2": "Fading.",
+  "tfcr_trails.age.3": "Nearly gone.",
+  "tfcr_trails.dir.east": "east",
+  "tfcr_trails.dir.south": "south",
+  "tfcr_trails.dir.west": "west",
+  "tfcr_trails.dir.north": "north"
+}

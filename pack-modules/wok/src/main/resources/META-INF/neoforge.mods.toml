@@ -1,0 +1,21 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+[[mods]]
+modId = "tfcr_wok_fix"
+version = "1.0.0"
+displayName = "TFCR Cookery Container Fix"
+[[mixins]]
+config = "tfcr_wok_fix.mixins.json"
+[[dependencies.tfcr_wok_fix]]
+modId = "kaleidoscope_cookery"
+type = "required"
+versionRange = "[1.7.0-neoforge+mc1.21.1]"
+ordering = "AFTER"
+side = "BOTH"
+[[dependencies.tfcr_wok_fix]]
+modId = "ktfcc"
+type = "required"
+versionRange = "[1.4.1-1.21.1]"
+ordering = "AFTER"
+side = "BOTH"

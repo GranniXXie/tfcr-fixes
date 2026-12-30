@@ -1,0 +1,21 @@
+{
+  "item.tfcr_whistle.bone_whistle": "Bone Whistle",
+  "message.tfcr_whistle.unbound": "Use the whistle on your own tamed horse to bind it.",
+  "message.tfcr_whistle.hint": "Use in the air to call your horse. Sneak and use to unbind.",
+  "message.tfcr_whistle.bound": "Whistle bound to %s.",
+  "message.tfcr_whistle.unbound_done": "Whistle unbound.",
+  "message.tfcr_whistle.borrowed": "Only the owner of this whistle can use it.",
+  "message.tfcr_whistle.wild": "This horse is still wild.",
+  "message.tfcr_whistle.ride": "This horse has no owner yet. Ride it first, then bind the whistle.",
+  "message.tfcr_whistle.other": "This horse belongs to another rider.",
+  "message.tfcr_whistle.busy": "Dismount and leave the ship. Your horse must be free of riders, vehicles and leads.",
+  "message.tfcr_whistle.claim": "You cannot call a horse from someone else’s claim.",
+  "message.tfcr_whistle.missing": "Horse not found. Try again where you last saw it.",
+  "message.tfcr_whistle.dimension": "Your horse is in another dimension.",
+  "message.tfcr_whistle.waiting": "Looking for your horse. Keep holding the whistle.",
+  "message.tfcr_whistle.cooldown": "Wait %s seconds before calling from afar.",
+  "message.tfcr_whistle.path": "Your horse cannot find a path. Move closer and try in an open space.",
+  "message.tfcr_whistle.coming": "Your horse answers with a whinny.",
+  "message.tfcr_whistle.unsafe": "No safe spot nearby. Try again on open, level ground.",
+  "message.tfcr_whistle.arrived": "Your horse has returned."
+}

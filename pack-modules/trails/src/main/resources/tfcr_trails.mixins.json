@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.tfcr.trail.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "RewardAccess",
+    "CarcassMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "tfcr_trails.track": "Huellas de %1$s (%2$s) · Hacia el %3$s. %4$s",
+  "tfcr_trails.blood": "Sangre de %1$s (%2$s) · Hacia el %3$s. %4$s",
+  "tfcr_trails.size.0": "tamaño mediano",
+  "tfcr_trails.size.1": "tamaño pequeño",
+  "tfcr_trails.size.2": "ave",
+  "tfcr_trails.size.3": "tamaño grande",
+  "tfcr_trails.age.0": "Rastro reciente.",
+  "tfcr_trails.age.1": "Aún se ve bien.",
+  "tfcr_trails.age.2": "El rastro se va borrando.",
+  "tfcr_trails.age.3": "Casi borrado.",
+  "tfcr_trails.dir.east": "este",
+  "tfcr_trails.dir.south": "sur",
+  "tfcr_trails.dir.west": "oeste",
+  "tfcr_trails.dir.north": "norte"
+}

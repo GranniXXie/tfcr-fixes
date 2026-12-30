@@ -33,8 +33,26 @@ final class MoonPlot {
         return 0;
     }
 
+    static void interact(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        // Respect cancelled interactions and never treat ordinary block use or the offhand
+        // replay as a second harvest. Only the loaded block under the player's feet counts.
+        var p = event.getEntity();
+        var world = p.level();
+        if (event.getHand() != InteractionHand.MAIN_HAND || !p.getMainHandItem().isEmpty()
+                || !p.isShiftKeyDown() || !p.isAlive() || !p.mayBuild() || p.isCreative() || p.isSpectator()
+                || !world.dimension().location().equals(Crossing.MOON)
+                || !event.getPos().equals(p.blockPosition().below())
+                || !BuiltInRegistries.BLOCK.getKey(world.getBlockState(event.getPos()).getBlock()).equals(SOIL)) return;
+        var hand = Crossing.item(p.getOffhandItem());
+        if (!hand.equals("tfc:seeds/potato") && !hand.equals("tfc:ceramic/jug")) return;
+        if (world.isClientSide ? !IceAge.storyVisible() : !IceAge.exodus(p.getServer())) return;
+        if (p instanceof ServerPlayer sp && !(p instanceof net.neoforged.neoforge.common.util.FakePlayer))
+            Crossing.tend(sp);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.sidedSuccess(world.isClientSide));
+        event.setCanceled(true);
+    }
+
     static int use(ServerPlayer p, CompoundTag d, long now) {
-        if (!p.getMainHandItem().is(Expeditions.LOG.get())) return 0;
         BlockPos feet = p.blockPosition();
         var world = p.serverLevel();
         var pos = feet.below();

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "tfcr.leaf.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["LeafRendererMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

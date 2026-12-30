@@ -1,0 +1,37 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tfcr_timepage"
+version="0.1.0"
+displayName="TFCR · Calendar"
+description="A client calendar leaf for the TFCR story clock."
+
+[[dependencies.tfcr_timepage]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.tfcr_timepage]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.tfcr_timepage]]
+modId="tfc"
+type="required"
+versionRange="[4.2.16,4.2.18)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.tfcr_timepage]]
+modId="tfcr_expeditions"
+type="required"
+versionRange="[1.1.0,1.2)"
+ordering="AFTER"
+side="CLIENT"

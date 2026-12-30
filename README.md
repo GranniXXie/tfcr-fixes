@@ -5,11 +5,17 @@ Defensive fix mod for the **TerraFirma: Rebirth** modpack (Minecraft 1.21.1, Neo
 Small, self-contained Mixins and event handlers that patch third-party mod issues
 affecting the pack. Everything is written for this pack's exact mod set.
 
-## 1.8.17 · TFCR2 1.1.0
+## 1.8.18 · TFCR2 1.1.0
 
-[Build and integration notes](NOTES-1.8.17.md) · [1.8.16](NOTES-1.8.16.md) · [1.8.15](NOTES-1.8.15.md) · [1.8.13](NOTES-1.8.13.md) · [Field Notes](field-notes/README.md) · [Expeditions](expeditions/README.md)
+Use a new world for the 1.21.1 mountain build. Match the common JARs on the client and server. The calendar, leaf rendering and cache fixes only belong on the client.
 
-Build the three projects with JDK 21. The pack supplies their quests, translations, profiles, tags and recipes. Older release notes below describe earlier snapshots.
+- [Pack modules and reproducible builds](pack-modules/README.md)
+- [Expeditions 1.1.7 and world settings](expeditions/README.md)
+- [Field Notes](field-notes/README.md)
+
+Build the root mod and Field Notes with their Gradle projects and JDK 21. For the pinned Expeditions and add-ons use the build command in the pack modules directory. The modpack repository supplies the matching configuration, quests and data.
+
+Earlier notes · [1.8.17](NOTES-1.8.17.md) · [1.8.16](NOTES-1.8.16.md) · [1.8.15](NOTES-1.8.15.md) · [1.8.13](NOTES-1.8.13.md)
 
 ## 1.7.15 · contraption administration (common, enforced by the server)
 

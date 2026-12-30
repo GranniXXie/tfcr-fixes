@@ -35,9 +35,9 @@
     "sha256": "fe9af91bce368ef48fc9db21eb39779be9ceb51df5c38e17075567c3bc381e63"
   },
   "trails": {
-    "filename": "tfcr-trails-0.1.1-neoforge-1.21.1.jar",
+    "filename": "tfcr-trails-0.1.2-neoforge-1.21.1.jar",
     "license": "GPL-3.0-or-later AND MIT",
-    "sha256": "d5752ab02ed1bd09df773443376dc5b7470772f90d85d249954021bbd548f05a"
+    "sha256": "db1c68463a3bf9f2f7d625aebcc07835da387a8d429f01f291522bdf158b3ee8"
   },
   "valve-guard": {
     "filename": "tfcr-valve-guard-1.0.0.jar",

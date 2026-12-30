@@ -46,7 +46,46 @@ final class HuntLoop {
     private final Map<UUID,State> animals = new HashMap<>();
     private final ArrayList<UUID> roster = new ArrayList<>();
     private final ArrayDeque<Sign> signs = new ArrayDeque<>();
-    private final Set<UUID> receiving = new HashSet<>();
+    // Never use a player's view from a previous connection, life or dimension.
+    // Revisions are server-wide so even an immediate round trip cannot replay a receipt.
+    private static long serial;
+    private final Map<UUID,View> views = new HashMap<>();
+
+    private static final class View {
+        final ServerPlayer owner;
+        final LinkedHashMap<Long,List<Sign>> pending = new LinkedHashMap<>();
+        final Set<Sign> visible = Collections.newSetFromMap(new IdentityHashMap<>());
+
+        View(ServerPlayer owner) { this.owner = owner; }
+
+        void sent(long revision, List<Sign> batch) {
+            // No reply may grow this queue without bound.
+            if (pending.size() >= 4) pending.pollFirstEntry();
+            pending.put(revision, batch);
+        }
+
+        void accept(long revision, BitSet mask) {
+            var batch = pending.get(revision);
+            if (batch == null || mask.length() > batch.size()) return;
+            visible.clear();
+            for (int i = mask.nextSetBit(0); i >= 0; i = mask.nextSetBit(i+1)) visible.add(batch.get(i));
+            pending.keySet().removeIf(key -> key <= revision);
+        }
+    }
+
+    static void leave(ServerPlayer player) {
+        for (var loop : WORLDS.values()) {
+            var v = loop.views.get(player.getUUID());
+            if (v != null && v.owner == player) loop.views.remove(player.getUUID());
+        }
+    }
+
+    static void confirm(ServerPlayer player, long revision, BitSet accepted) {
+        HuntLoop loop = WORLDS.get(player.level());
+        if (loop == null) return;
+        View v = loop.views.get(player.getUUID());
+        if (v != null && v.owner == player) v.accept(revision, accepted);
+    }
     private int cursor;
     private long nextScan, nextSync;
     private Future<List<Result>> pending;
@@ -115,7 +154,7 @@ final class HuntLoop {
     private void clear(ServerLevel level) {
         if (pending != null) pending.cancel(false);
         for (var player : level.players()) {
-            if (receiving.contains(player.getUUID())) TraceNetwork.send(player,List.of());
+            if (views.containsKey(player.getUUID())) TraceNetwork.send(player,List.of());
         }
     }
 
@@ -321,23 +360,29 @@ final class HuntLoop {
 
     private void sync(ServerLevel level,long now) {
         int normal = Trails.DIST.get(), snow = Trails.SNOW_DIST.get();
-        receiving.removeIf(id -> level.getPlayerByUUID(id)==null);
+        views.entrySet().removeIf(e -> level.getPlayerByUUID(e.getKey()) != e.getValue().owner);
         for (var p : level.players()) {
             var display = new ArrayList<TraceNetwork.Mark>();
+            var batch = new ArrayList<Sign>();
             if (!p.isSpectator()) {
                 var recent = signs.descendingIterator();
-                while (recent.hasNext() && display.size()<160) {
+                while (recent.hasNext() && display.size()<TraceNetwork.LIMIT) {
                     Sign s = recent.next();
                     int r = s.snow() ? snow : normal;
                     if (s.distance2(p.getX(),p.getY(),p.getZ()) > r*r) continue;
+                    batch.add(s);
                     display.add(new TraceNetwork.Mark(s.x(),s.y(),s.z(),s.yaw(),s.style(),
                         s.blood(),s.snow(),1f-0.19f*s.stage(now)));
                 }
             }
             if (display.isEmpty()) {
-                if (!receiving.remove(p.getUUID())) continue;
-            } else receiving.add(p.getUUID());
-            TraceNetwork.send(p,display);
+                if (views.remove(p.getUUID()) != null) TraceNetwork.send(p,List.of());
+                continue;
+            }
+            View v = views.computeIfAbsent(p.getUUID(), ignored -> new View(p));
+            long revision = ++serial;
+            v.sent(revision, batch);
+            TraceNetwork.send(p,revision,display);
         }
     }
 
@@ -351,7 +396,10 @@ final class HuntLoop {
         if (!ground.getFluidState().isEmpty() || (!isSnow(ground) && !isSoil(ground))) return;
         Vec3 point = event.getHitVec().getLocation();
         long now = p.level().getGameTime();
-        Sign match = TrailMath.pick(here.signs, point.x, point.y, point.z, now);
+        View view = here.views.get(p.getUUID());
+        if (view == null || view.owner != p || view.visible.isEmpty()) return;
+        // Intersect with the live journal so expiry and eviction still apply.
+        Sign match = TrailMath.pick(here.signs, point.x, point.y, point.z, now, view.visible);
         if (match == null) return;
         // Recheck the claimed top face against the first visible surface from the server's eye position.
         var hit = p.level().clip(new ClipContext(p.getEyePosition(), point.add(0, -.001, 0),

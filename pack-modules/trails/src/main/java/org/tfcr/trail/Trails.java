@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -51,6 +52,15 @@ public final class Trails {
         var events = NeoForge.EVENT_BUS;
         events.addListener(HuntLoop::start);
         events.addListener(HuntLoop::stop);
+        events.addListener(PlayerEvent.PlayerLoggedOutEvent.class, event -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) HuntLoop.leave(p);
+        });
+        events.addListener(PlayerEvent.PlayerChangedDimensionEvent.class, event -> {
+            if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) HuntLoop.leave(p);
+        });
+        events.addListener(PlayerEvent.Clone.class, event -> {
+            if (event.getOriginal() instanceof net.minecraft.server.level.ServerPlayer p) HuntLoop.leave(p);
+        });
         events.addListener(HuntLoop::tick);
         events.addListener(EventPriority.LOW, HuntLoop::inspect);
         events.addListener(EventPriority.LOWEST, Shots::impact);

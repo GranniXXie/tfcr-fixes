@@ -4,7 +4,7 @@ license="GPL-3.0-or-later AND MIT"
 
 [[mods]]
 modId="tfcr_trails"
-version="0.1.1"
+version="0.1.2"
 displayName="TFCR Trails"
 description="Server-authoritative TFC animal tracking experiment for TFCR2. Includes adaptations of Wildlands by 16zk."
 [[mixins]]

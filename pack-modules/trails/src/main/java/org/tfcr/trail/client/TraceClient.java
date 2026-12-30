@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.BitSet;
 import java.util.function.ToIntFunction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -75,11 +76,17 @@ public final class TraceClient {
             || !level.dimension().location().equals(event.dimension)) return;
 
         // ClientLevel.hasChunk itself always reports true in 1.21.1.
+        BitSet accepted = new BitSet(event.marks.size());
         replace(event.marks, pos -> level.getChunkSource().hasChunk(pos.getX() >> 4, pos.getZ() >> 4)
-            ? LevelRenderer.getLightColor(level, pos) : -1);
+            ? LevelRenderer.getLightColor(level, pos) : -1, accepted);
+        event.applied(accepted);
     }
 
     static void replace(List<Mark> incoming, ToIntFunction<BlockPos> lightAt) {
+        replace(incoming, lightAt, new BitSet());
+    }
+
+    private static void replace(List<Mark> incoming, ToIntFunction<BlockPos> lightAt, BitSet accepted) {
         packets++;
         if (incoming.isEmpty()) {
             clear();
@@ -89,13 +96,17 @@ public final class TraceClient {
         marks = incoming.size();
         blood = snow = 0;
         var next = new ArrayList<Stamp>(marks);
-        for (Mark mark : incoming) {
+        for (int i = 0; i < incoming.size(); i++) {
+            Mark mark = incoming.get(i);
             if (mark.blood()) blood++;
             if (mark.snow()) snow++;
             if (!Double.isFinite(mark.x()) || !Double.isFinite(mark.y()) || !Double.isFinite(mark.z())
                 || !Float.isFinite(mark.yaw()) || !Float.isFinite(mark.alpha()) || mark.alpha() <= 0) continue;
             int light = lightAt.applyAsInt(BlockPos.containing(mark.x(), mark.y() + .01, mark.z()));
-            if (light >= 0) next.add(Stamp.prepare(mark, light));
+            if (light >= 0) {
+                next.add(Stamp.prepare(mark, light));
+                accepted.set(i);
+            }
         }
         stamps = next.toArray(EMPTY);
     }

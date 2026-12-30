@@ -29,11 +29,15 @@ final class TrailMath {
     }
     // Blood renders above tracks. Bound each pick by the visible stamp, not the nearby trail.
     static Sign pick(Deque<Sign> signs, double x, double y, double z, long now) {
+        return pick(signs, x, y, z, now, null);
+    }
+
+    static Sign pick(Deque<Sign> signs, double x, double y, double z, long now, java.util.Set<Sign> visible) {
         Sign match = null;
         double best = Double.POSITIVE_INFINITY;
         for (var it = signs.descendingIterator(); it.hasNext();) {
             Sign s = it.next();
-            if (s.end() <= now || Math.abs(s.y() - y) > .001
+            if ((visible != null && !visible.contains(s)) || s.end() <= now || Math.abs(s.y() - y) > .001
                 || Math.floor(s.x()) != Math.floor(x) || Math.floor(s.z()) != Math.floor(z)) continue;
             double d = s.distance2(x, y, z);
             double radius = s.blood() ? .25 : .30;

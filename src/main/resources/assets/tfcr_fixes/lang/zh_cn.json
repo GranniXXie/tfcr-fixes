@@ -62,5 +62,15 @@
   "tfcr_fixes.vine.red": "野生红葡萄藤",
   "tfcr_fixes.vine.white": "野生白葡萄藤",
   "tfcr_fixes.vine.green": "野生绿葡萄藤",
-  "tfcr_fixes.vine.trellis": "葡萄藤架"
+  "tfcr_fixes.vine.trellis": "葡萄藤架",
+  "tfcr_fixes.quartz.near": "16 格内有石英母岩，%s",
+  "tfcr_fixes.quartz.middle": "32 格内有石英母岩，%s",
+  "tfcr_fixes.quartz.far": "64 格内有石英母岩，%s",
+  "tfcr_fixes.quartz.upper": "Y 在 8 到 48 之间。",
+  "tfcr_fixes.quartz.lower": "Y 在 -24 到 7 之间。",
+  "tfcr_fixes.quartz.deep": "Y 在 -64 到 -25 之间。",
+  "tfcr_fixes.quartz.none": "周围 64 格没探到石英母岩。",
+  "tfcr_fixes.quartz.partial": "周围的地形还没加载完，等一会儿再敲。",
+  "tfcr_fixes.quartz.tip": "副手拿木炭粉，蹲下右键探石英晶洞。",
+  "tfcr_fixes.hull": "装在载具上，这一块撞不坏"
 }

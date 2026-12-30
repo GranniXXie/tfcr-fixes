@@ -62,5 +62,15 @@
   "tfcr_fixes.vine.red": "дикая лоза красного винограда",
   "tfcr_fixes.vine.white": "дикая лоза белого винограда",
   "tfcr_fixes.vine.green": "дикая лоза зелёного винограда",
-  "tfcr_fixes.vine.trellis": "шпалера для винограда"
+  "tfcr_fixes.vine.trellis": "шпалера для винограда",
+  "tfcr_fixes.quartz.near": "Цветущий кварц в радиусе 16 блоков, %s",
+  "tfcr_fixes.quartz.middle": "Цветущий кварц в радиусе 32 блоков, %s",
+  "tfcr_fixes.quartz.far": "Цветущий кварц в радиусе 64 блоков, %s",
+  "tfcr_fixes.quartz.upper": "Y от 8 до 48.",
+  "tfcr_fixes.quartz.lower": "Y от -24 до 7.",
+  "tfcr_fixes.quartz.deep": "Y от -64 до -25.",
+  "tfcr_fixes.quartz.none": "В радиусе 64 блоков цветущего кварца не обнаружено.",
+  "tfcr_fixes.quartz.partial": "Местность ещё загружается. Попробуйте ещё раз через пару секунд.",
+  "tfcr_fixes.quartz.tip": "В другую руку возьмите порошок древесного угля. Присядьте и нажмите ПКМ для поиска кварца.",
+  "tfcr_fixes.hull": "На транспорте этот блок не разобьётся при ударе"
 }

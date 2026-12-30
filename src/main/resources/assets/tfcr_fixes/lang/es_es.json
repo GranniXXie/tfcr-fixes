@@ -62,5 +62,15 @@
   "tfcr_fixes.vine.red": "una vid silvestre de uvas rojas",
   "tfcr_fixes.vine.white": "una vid silvestre de uvas blancas",
   "tfcr_fixes.vine.green": "una vid silvestre de uvas verdes",
-  "tfcr_fixes.vine.trellis": "un emparrado"
+  "tfcr_fixes.vine.trellis": "un emparrado",
+  "tfcr_fixes.quartz.near": "Cuarzo en ciernes a 16 bloques o menos, %s",
+  "tfcr_fixes.quartz.middle": "Cuarzo en ciernes a 32 bloques o menos, %s",
+  "tfcr_fixes.quartz.far": "Cuarzo en ciernes a 64 bloques o menos, %s",
+  "tfcr_fixes.quartz.upper": "entre Y 8 y 48.",
+  "tfcr_fixes.quartz.lower": "entre Y -24 y 7.",
+  "tfcr_fixes.quartz.deep": "entre Y -64 y -25.",
+  "tfcr_fixes.quartz.none": "No se detectó cuarzo en ciernes en un radio de 64 bloques.",
+  "tfcr_fixes.quartz.partial": "El terreno aún se está cargando. Vuelve a intentarlo en un momento.",
+  "tfcr_fixes.quartz.tip": "Con polvo de carbón en la otra mano, agáchate y úsalo para buscar cuarzo.",
+  "tfcr_fixes.hull": "En un vehículo, este bloque resiste los choques"
 }

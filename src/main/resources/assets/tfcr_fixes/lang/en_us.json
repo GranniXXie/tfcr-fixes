@@ -62,5 +62,15 @@
   "tfcr_fixes.vine.red": "a wild red grapevine",
   "tfcr_fixes.vine.white": "a wild white grapevine",
   "tfcr_fixes.vine.green": "a wild green grapevine",
-  "tfcr_fixes.vine.trellis": "a grapevine trellis"
+  "tfcr_fixes.vine.trellis": "a grapevine trellis",
+  "tfcr_fixes.quartz.near": "Budding Quartz within 16 blocks, %s",
+  "tfcr_fixes.quartz.middle": "Budding Quartz within 32 blocks, %s",
+  "tfcr_fixes.quartz.far": "Budding Quartz within 64 blocks, %s",
+  "tfcr_fixes.quartz.upper": "Y 8 to 48.",
+  "tfcr_fixes.quartz.lower": "Y -24 to 7.",
+  "tfcr_fixes.quartz.deep": "Y -64 to -25.",
+  "tfcr_fixes.quartz.none": "No Budding Quartz detected within 64 blocks.",
+  "tfcr_fixes.quartz.partial": "Some chunks haven’t loaded yet. Try again in a moment.",
+  "tfcr_fixes.quartz.tip": "Sneak and use with Charcoal Powder in your off hand to find quartz geodes.",
+  "tfcr_fixes.hull": "On a vehicle, this block survives impacts"
 }

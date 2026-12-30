@@ -21,5 +21,8 @@
   "expedition.tfcr_expeditions.last.jug": "Hold one empty ceramic jug in your off hand. Pour out any water first.",
   "expedition.tfcr_expeditions.last.picked": "Four potatoes and 100 mB of water. There's enough left in the bed for another crop.",
   "expedition.tfcr_expeditions.story.on": "Story mode is on. Open the calendar in your inventory and select Days left.",
-  "expedition.tfcr_expeditions.story.off": "Normal mode. The story clock is paused."
+  "expedition.tfcr_expeditions.story.off": "Normal mode. The story clock is paused.",
+  "block.tfcr_expeditions.seasonal_ice": "Seasonal Freshwater Ice",
+  "block.tfcr_expeditions.seasonal_sea_ice": "Seasonal Sea Ice",
+  "expedition.tfcr_expeditions.fauna.cold": "%s is freezing! Get it under a roof within 3 blocks of a lit firepit."
 }

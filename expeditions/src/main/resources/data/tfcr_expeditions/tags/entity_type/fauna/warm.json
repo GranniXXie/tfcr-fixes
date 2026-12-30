@@ -1,0 +1,34 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:gazelle",
+    "tfc:bongo",
+    "tfc:wildebeest",
+    "tfc:peafowl",
+    "tfc:lion",
+    "tfc:hyena",
+    "tfc:tiger",
+    "tfc:panda",
+    "tfc:armadillo",
+    {
+      "id": "untamedwilds:hippo",
+      "required": false
+    },
+    {
+      "id": "untamedwilds:monitor",
+      "required": false
+    },
+    {
+      "id": "untamedwilds:large_snake",
+      "required": false
+    },
+    {
+      "id": "untamedwilds:wildebeest",
+      "required": false
+    },
+    {
+      "id": "untamedwilds:aardvark",
+      "required": false
+    }
+  ]
+}

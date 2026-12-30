@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "tfcr_expeditions:seasonal_ice",
+    "tfcr_expeditions:seasonal_sea_ice"
+  ]
+}

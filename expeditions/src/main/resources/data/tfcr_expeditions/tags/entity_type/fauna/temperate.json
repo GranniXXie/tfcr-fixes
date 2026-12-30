@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:cow",
+    "tfc:horse",
+    "tfc:donkey",
+    "tfc:mule",
+    "tfc:boar",
+    "tfc:deer",
+    "tfc:quail",
+    {
+      "id": "untamedwilds:boar",
+      "required": false
+    }
+  ]
+}

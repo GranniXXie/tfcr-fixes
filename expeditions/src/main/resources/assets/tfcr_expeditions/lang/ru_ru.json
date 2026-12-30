@@ -21,5 +21,8 @@
   "expedition.tfcr_expeditions.last.jug": "Возьми во вторую руку один пустой кувшин. Если в нём осталась вода, сначала вылей её.",
   "expedition.tfcr_expeditions.last.picked": "Четыре картофелины и 100 mB воды. На грядке хватит клубней на следующий урожай.",
   "expedition.tfcr_expeditions.story.on": "Сюжетный режим включён. Открой календарь в инвентаре и нажми «Срок».",
-  "expedition.tfcr_expeditions.story.off": "Обычный режим. Отсчёт времени сюжета приостановлен."
+  "expedition.tfcr_expeditions.story.off": "Обычный режим. Отсчёт времени сюжета приостановлен.",
+  "block.tfcr_expeditions.seasonal_ice": "Сезонный пресноводный лёд",
+  "block.tfcr_expeditions.seasonal_sea_ice": "Сезонный морской лёд",
+  "expedition.tfcr_expeditions.fauna.cold": "%s замерзает! Отведите под крышу, не дальше трёх блоков от горящего костра."
 }

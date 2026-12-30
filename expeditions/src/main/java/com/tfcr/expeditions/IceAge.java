@@ -65,6 +65,13 @@ public final class IceAge {
         return local && clientOrigin != WinterClock.NONE;
     }
 
+    // The client origin is resynced on a mode change. Ordinary worlds have no frost stage.
+    static long clientTimeLeft(long ticks) {
+        long origin = clientOrigin;
+        if (!local || origin == WinterClock.NONE) return -1L;
+        return WinterClock.LIMIT - Math.clamp(ticks - origin, 0L, WinterClock.LIMIT);
+    }
+
     public static long elapsed() { return WinterClock.elapsed(); }
 
     static void sync(boolean value, long origin) {

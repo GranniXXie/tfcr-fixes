@@ -74,7 +74,12 @@ final class WinterClock extends SavedData {
     }
 
     static long origin() { return anchor; }
-    static long elapsed() { return state == null ? 0 : state.spent; }
+    static long elapsed() {
+        var clock = state;
+        if (clock == null) return 0L;
+        // TFC advances the calendar before player ticks. Commit the delta only in tick().
+        return clock.spent + Math.max(0L, Calendars.SERVER.getCalendarTicks() - clock.last);
+    }
     static void clear() { state = null; anchor = NONE; }
 
     // A mild planting window, first hard frosts around mid-game, then permanent winter.

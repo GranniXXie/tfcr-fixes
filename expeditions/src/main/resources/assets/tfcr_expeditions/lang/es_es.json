@@ -21,5 +21,8 @@
   "expedition.tfcr_expeditions.last.jug": "Lleva una sola jarra de cerámica vacía en la mano secundaria. Si queda agua, vacíala primero.",
   "expedition.tfcr_expeditions.last.picked": "Cuatro patatas y 100 mB de agua. Quedan tubérculos para otra cosecha.",
   "expedition.tfcr_expeditions.story.on": "Modo historia activo. Abre el calendario del inventario y pulsa «Plazo».",
-  "expedition.tfcr_expeditions.story.off": "Modo normal. El reloj de la historia está en pausa."
+  "expedition.tfcr_expeditions.story.off": "Modo normal. El reloj de la historia está en pausa.",
+  "block.tfcr_expeditions.seasonal_ice": "Hielo estacional de agua dulce",
+  "block.tfcr_expeditions.seasonal_sea_ice": "Hielo marino estacional",
+  "expedition.tfcr_expeditions.fauna.cold": "¡%s se está congelando! Ponlo bajo techo a 3 bloques o menos de un fogón encendido."
 }

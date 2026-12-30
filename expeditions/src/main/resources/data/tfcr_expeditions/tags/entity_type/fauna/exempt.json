@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:dog",
+    "tfc:cat",
+    "tfc:yak",
+    "tfc:musk_ox",
+    "tfc:caribou",
+    "tfc:polar_bear",
+    "tfc:penguin",
+    "tfc:leopard_seal",
+    "tfc:bactrian_camel",
+    "tfc:direwolf",
+    "tfc:sabertooth"
+  ]
+}

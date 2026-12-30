@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tfc:chicken",
+    "tfc:pig",
+    "tfc:turkey",
+    "tfc:pheasant",
+    "tfc:dromedary_camel"
+  ]
+}

@@ -9,6 +9,7 @@
     "ColdStoreDetectorMixin",
     "GlacialTemperatureMixin",
     "FrozenFieldMixin",
+    "FrozenRootMixin",
     "FrozenPlanterMixin",
     "FrozenGrapeMixin",
     "FrozenClocheMixin",
@@ -20,7 +21,13 @@
   ],
   "client": [
     "GlacialDistanceMixin",
-    "IceToggleMixin"
+    "IceToggleMixin",
+    "GlacialThermometerMixin",
+    "WinterTintsMixin",
+    "WinterRoxyFallbackMixin",
+    "WinterCoverMixin",
+    "DistantWinterCoverMixin",
+    "FrostedPlantMixin"
   ],
   "injectors": {
     "defaultRequire": 1

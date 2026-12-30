@@ -21,5 +21,8 @@
   "expedition.tfcr_expeditions.last.jug": "副手拿一个空陶罐。里面有水也得先倒空。",
   "expedition.tfcr_expeditions.last.picked": "挖到了四个马铃薯，陶罐里也接了 100 mB 水。下一茬已经种上了。",
   "expedition.tfcr_expeditions.story.on": "剧情模式已开启。打开物品栏的日历，点「余日」看还剩几天。",
-  "expedition.tfcr_expeditions.story.off": "当前是普通模式。剧情计时已暂停。"
+  "expedition.tfcr_expeditions.story.off": "当前是普通模式。剧情计时已暂停。",
+  "block.tfcr_expeditions.seasonal_ice": "季节性淡水冰",
+  "block.tfcr_expeditions.seasonal_sea_ice": "季节性海冰",
+  "expedition.tfcr_expeditions.fauna.cold": "%s 快冻伤了！牵到棚下，三格内点起火塘。"
 }

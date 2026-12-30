@@ -1,4 +1,4 @@
-# TFCR Expeditions 1.1.7
+# TFCR Expeditions 1.1.8
 
 Target Minecraft 1.21.1, NeoForge 21.1.268 and TerraFirmaCraft 4.2.17. Install matching versions of Expeditions and TFCR Fixes on both sides. TFCR Timepage adds the client calendar button. The W candidate needs a fresh world.
 
@@ -9,6 +9,10 @@ A new world starts in story mode unless you turn it off during setup. For a new 
 Chapter 0 has three controls. Anyone can check the setting with `/tfcrstory status`. Only the singleplayer owner or a server operator with permission level 2 can run `/tfcrstory off` or `/tfcrstory on`. Turning the mode off pauses its clock and removes the extra cooling. The TFC calendar keeps running. Enabling story mode resumes the elapsed time, including after a restart.
 
 In story mode open the calendar in your inventory and select **Days left**. All players share a 360-day deadline. Sleeping advances it. In a regular world, reaching Yakutsk in survival still awards a personal advancement.
+
+## Frost and wildlife
+
+Install TFCR Fixes 1.8.20 alongside this build. The existing survival clock drives cold exposure, root crops, surface ice and client vegetation colors. Turning off story mode stops further cooling without resetting the world calendar. Seasonal ice uses separate blocks so the thaw does not remove player-placed ice.
 
 ## What the patch tracks
 

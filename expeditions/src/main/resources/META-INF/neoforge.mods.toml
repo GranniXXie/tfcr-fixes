@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="tfcr_expeditions"
-version="1.1.7"
+version="1.1.8"
 displayName="TFCR Expeditions"
 authors="TFCR Team"
 description="World-wide story calendar, survival progression and lunar cultivation for TerraFirma Rebirth."
@@ -33,7 +33,7 @@ side="BOTH"
 [[dependencies.tfcr_expeditions]]
 modId="tfcr_fixes"
 type="required"
-versionRange="[1.8.13,1.9)"
+versionRange="[1.8.20,1.9)"
 ordering="AFTER"
 side="BOTH"
 

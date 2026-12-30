@@ -100,7 +100,12 @@ final class NotebookScreen extends Screen {
         for (Entry entry : records) {
             if ((filter == 1 && entry.plant) || (filter == 2 && !entry.plant)
                     || (filter == 3 && entry.page.getInt("caught") == 0)) continue;
-            if (!entry.name.toLowerCase(Locale.ROOT).contains(needle) && !entry.id.toString().contains(needle)) continue;
+            if (!entry.name.toLowerCase(Locale.ROOT).contains(needle) && !entry.id.toString().contains(needle)) {
+                // Only recorded flora reach this list. Share the old berry name with the recipe browser.
+                if (!entry.plant || !entry.id.toString().equals("tfc:plant/gooseberry_bush")
+                        || !I18n.exists("alias.tfcr.gooseberry.old")
+                        || !I18n.get("alias.tfcr.gooseberry.old").toLowerCase(Locale.ROOT).contains(needle)) continue;
+            }
             matches.add(entry);
         }
         Entry mark = matches.stream().filter(a -> a.key.equals(select)).findFirst().orElse(matches.isEmpty() ? null : matches.getFirst());

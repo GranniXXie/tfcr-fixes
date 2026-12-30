@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="tfcr_field_notes"
-version="1.0.0"
+version="1.0.1"
 displayName="TFCR Field Notes"
 authors="TFCR Team"
 description="A personal field journal for the animals and plants of TerraFirmaCraft."

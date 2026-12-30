@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tfcr_valve_guard"
+version="1.0.0"
+displayName="TFCR Fluid Valve Guard"
+
+[[mixins]]
+config="tfcr_valve_guard.mixins.json"
+
+[[dependencies.tfcr_valve_guard]]
+modId="create"
+type="required"
+versionRange="[6.0.10]"
+ordering="AFTER"
+side="BOTH"

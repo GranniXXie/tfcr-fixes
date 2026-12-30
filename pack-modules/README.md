@@ -8,6 +8,8 @@ These small projects share the pack's pinned compile inputs. Each directory buil
 | whistle | Both | Bind a bone whistle to an owned horse and call it |
 | trails | Both | TFC animal perception, tracks, wound history and Field Butchery yield |
 | wok | Both | Validate the serving container before transferring a cooked item |
+| ee-guard | Both | Keep a stale momentary switch from reading a replacement block or forcing a chunk |
+| valve-guard | Both | Decline a fluid route when a valve behaviour receives another block’s state |
 | timepage | Client | Calendar page for story worlds |
 | leaf | Client | Compatibility with the installed near-field leaf renderer |
 | leaf-tint | Client | Keep Roxy canopy colours on TFC and AFC leaves when VoxyCompact overwrites them |

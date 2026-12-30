@@ -1,4 +1,9 @@
 {
+  "ee-guard": {
+    "filename": "tfcr-ee-guard-1.0.0.jar",
+    "license": "MIT",
+    "sha256": "2be09576add3959f305bee2f47a81f8116c95d9661a3f06b4273da1fad647577"
+  },
   "expeditions": {
     "filename": "tfcr-expeditions-1.1.7.jar",
     "license": "MIT",
@@ -33,6 +38,11 @@
     "filename": "tfcr-trails-0.1.1-neoforge-1.21.1.jar",
     "license": "GPL-3.0-or-later AND MIT",
     "sha256": "d5752ab02ed1bd09df773443376dc5b7470772f90d85d249954021bbd548f05a"
+  },
+  "valve-guard": {
+    "filename": "tfcr-valve-guard-1.0.0.jar",
+    "license": "MIT",
+    "sha256": "76ff02f434b4d7ae29c53a7fc5f95bbeb94055c6b4e5bb90eca7cb71becc3a8d"
   },
   "whistle": {
     "filename": "tfcr-whistle-0.1.1-neoforge-1.21.1.jar",

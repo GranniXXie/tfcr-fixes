@@ -42,7 +42,8 @@
     "tfc-field-butchery-1.21.1-0.1.0-beta-gpl.jar": "c09a97579d6d5687db8056929a00d9009aa8476f70ae7dbcd90697cb162ef598",
     "kaleidoscopecookery-1.7.0-neoforge-mc1.21.1.jar": "49f61b54e38298d90bccd22d23af4ae2a43a5c260c97f2c90941845f11bd0aff",
     "ktfcc-1.4.1-1.21.1.jar": "53ac6ac01d98adac6d47106c8777ef439ab4369e09832ba03259dbc572e68762",
-    "TerraFirmaCraft-NeoForge-1.21.1-4.2.17.jar": "f28e36c880f4b23abd9b7929d36be5c2feae944ccdcc4d2f11f291b51a5c6c2f"
+    "TerraFirmaCraft-NeoForge-1.21.1-4.2.17.jar": "f28e36c880f4b23abd9b7929d36be5c2feae944ccdcc4d2f11f291b51a5c6c2f",
+    "create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a"
   },
   "access": {
     "net/minecraft/world/level/GameRules.class": "1dcf80f62206663e1587d5a7403af0f5d115527158305f12a78fd8ff3f9e6045",

@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tfcr_ee_guard"
+version="1.0.0"
+displayName="TFCR Momentary Switch Guard"
+
+[[mixins]]
+config="tfcr_ee_guard.mixins.json"
+
+[[dependencies.tfcr_ee_guard]]
+modId="electroenergetics"
+type="required"
+versionRange="[1.21.1-1.1.1]"
+ordering="AFTER"
+side="BOTH"

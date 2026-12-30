@@ -60,7 +60,9 @@ def classpath(args, tmp):
     rail = next(p for n, p in mods.items() if n.startswith("simurail-"))
     wrapper = extract(rail, "mixinsquared-neoforge-0.3.9.jar", tmp)
     sodium = next(p for n, p in mods.items() if n.startswith("sodium-neoforge-"))
+    sable = next(p for n, p in mods.items() if n.startswith("sable-neoforge-"))
     return [tmp / "access", *libs, *mods.values(),
+            extract(sable, "sable-companion-common-1.21.1-1.6.0.jar", tmp),
             extract(nf, "mixinextras-neoforge-0.5.5.jar", tmp),
             extract(wrapper, "MixinSquared-0.3.9.jar", tmp),
             extract(sodium, "net.caffeinemc.sodium-neoforge-0.8.15+mc1.21.1-mod.jar", tmp),

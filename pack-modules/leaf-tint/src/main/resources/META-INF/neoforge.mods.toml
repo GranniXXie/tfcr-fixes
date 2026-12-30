@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="tfcr_leaf_tint"
-version="1.0.0"
+version="1.0.2"
 displayName="TFCR Canopy"
 description="Preserve seasonal TerraFirmaCraft tree colours during distant model baking."
 

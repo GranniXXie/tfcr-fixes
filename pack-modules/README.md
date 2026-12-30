@@ -12,7 +12,7 @@ These small projects share the pack's pinned compile inputs. Each directory buil
 | valve-guard | Both | Decline a fluid route when a valve behaviour receives another block’s state |
 | timepage | Client | Calendar page for story worlds |
 | leaf | Client | Compatibility with the installed near-field leaf renderer |
-| leaf-tint | Client | Keep Roxy canopy colours on TFC and AFC leaves when VoxyCompact overwrites them |
+| leaf-tint | Client | Keep Roxy canopy colours on TFC and AFC leaves when VoxyCompact overwrites them. Shade distant flowering columnar araucarias without changing the canopy mask |
 | jei-cache | Client | Restrict the incompatible JEI cleanup hook |
 | snowguard | Client | Protect concurrent access to chunk attachments |
 

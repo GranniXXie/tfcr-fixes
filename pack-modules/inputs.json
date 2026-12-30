@@ -26,7 +26,7 @@
     "io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar": "bcc96737a0f912fcf031cf8c45ebda352a90a40437db0832caad3d5a63618b38"
   },
   "mods": {
-    "tfcr-fixes-1.8.18.jar": "deee50d5e88f57a821f50f3f6c8fcebf330f9917fd4fe34f7552d0c11e394b50",
+    "tfcr-fixes-1.8.20.jar": "591eaa75cfcf3a8576d78f8d7df06566ae339dc8901e09950bcbccb8167d634a",
     "TFC-Real-World-NeoForge-1.21.1-4.2.3.jar": "70517d1241e10d07f0a63b91b208ea2daa7d9919ea1d109b88349c440ce7ea7b",
     "firmalifehardcore-neoforge-0.3.4-beta-tfc4.2.16-fix.jar": "1453158acd3438e2cdc1ad6a6bd54dafb72ba2ee29a98e41a909949f5d958a53",
     "Firmalife-NeoForge-1.21.1-3.0.16.jar": "1c632109b408f9a0b39a637a56f235fe5fef53de81fa57bca0be1e1c9436286c",

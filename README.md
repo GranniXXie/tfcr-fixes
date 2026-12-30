@@ -5,15 +5,19 @@ Defensive fix mod for the **TerraFirma: Rebirth** modpack (Minecraft 1.21.1, Neo
 Small, self-contained Mixins and event handlers that patch third-party mod issues
 affecting the pack. Everything is written for this pack's exact mod set.
 
-## 1.8.18 · TFCR2 1.1.0
+## 1.8.20 · TFCR2 1.1.0
 
 Use a new world for the 1.21.1 mountain build. Match the common JARs on the client and server. The calendar, leaf rendering and cache fixes only belong on the client.
 
 - [Pack modules and reproducible builds](pack-modules/README.md)
-- [Expeditions 1.1.7 and world settings](expeditions/README.md)
+- [Expeditions 1.1.8 and world settings](expeditions/README.md)
 - [Field Notes](field-notes/README.md)
 
-Build the root mod and Field Notes with their Gradle projects and JDK 21. For the pinned Expeditions and add-ons use the build command in the pack modules directory. The modpack repository supplies the matching configuration, quests and data.
+Build the root mod and Field Notes with their Gradle projects and JDK 21. Keep the local compile dependencies listed in both build files in `libs/`. The root project uses TFC 4.2.17 and Cuisine Delight 1.2.11. The unchanged Field Notes 1.0.0 project still compiles against TFC 4.2.16. Install **only TFC 4.2.17** in the game.
+
+Two compile dependencies are nested inside the versioned runtime files. Copy `META-INF/jarjar/ponder-neoforge-1.0.82+mc1.21.1.jar` from Create 6.0.10 and `META-INF/jarjar/sable-companion-common-1.21.1-1.6.0.jar` from Sable 2.0.7 to `libs/` for the build. Leave those nested libraries inside their parent mods at runtime.
+
+For Expeditions and the pack modules use the pinned build command in the [module directory](pack-modules/README.md). The modpack repository supplies the matching configuration, quests and data.
 
 Earlier notes · [1.8.17](NOTES-1.8.17.md) · [1.8.16](NOTES-1.8.16.md) · [1.8.15](NOTES-1.8.15.md) · [1.8.13](NOTES-1.8.13.md)
 

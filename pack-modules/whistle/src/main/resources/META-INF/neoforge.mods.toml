@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="tfcr_whistle"
-version="0.1.1"
+version="0.1.2"
 displayName="TFCR Bone Whistle"
 description="Call your own TFC horse with a bone whistle."
 

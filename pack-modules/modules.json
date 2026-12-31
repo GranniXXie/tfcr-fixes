@@ -45,9 +45,9 @@
     "sha256": "76ff02f434b4d7ae29c53a7fc5f95bbeb94055c6b4e5bb90eca7cb71becc3a8d"
   },
   "whistle": {
-    "filename": "tfcr-whistle-0.1.1-neoforge-1.21.1.jar",
+    "filename": "tfcr-whistle-0.1.2-neoforge-1.21.1.jar",
     "license": "All Rights Reserved",
-    "sha256": "88a4961d3e9cf0d3db7cc63e922934dd6a8c737f50e1f8ae8b0828e811e49df7"
+    "sha256": "5751f91855edad2a722884d1ca4286312e5338543b76c8de4ff6836cdc4bff9f"
   },
   "wok": {
     "filename": "tfcr-wok-fix-1.0.0.jar",

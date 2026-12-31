@@ -62,7 +62,14 @@ final class HorseSafety {
                 from.getX() + margin, from.getZ() + margin)) return false;
         var nav = horse.getNavigation();
         Path path = nav.createPath(player.blockPosition(), 2, range);
-        return path != null && path.canReach() && nav.moveTo(path, 1.25);
+        if (path == null || !path.canReach()) return false;
+        // Vanilla keeps the old cursor on equal routes. A finished cursor rejects an otherwise fresh recall.
+        Path previous = nav.getPath();
+        if (previous != null && previous.isDone() && !path.isDone()
+                && path.getTarget().equals(previous.getTarget()) && path.sameAs(previous)) {
+            nav.stop();
+        }
+        return nav.moveTo(path, 1.25);
     }
 
     static Vec3 landing(ServerPlayer player, TFCHorse horse) {

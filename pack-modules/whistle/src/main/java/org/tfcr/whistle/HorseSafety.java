@@ -69,7 +69,9 @@ final class HorseSafety {
                 && path.getTarget().equals(previous.getTarget()) && path.sameAs(previous)) {
             nav.stop();
         }
-        return nav.moveTo(path, 1.25);
+        if (!nav.moveTo(path, 1.25)) return false;
+        RecallGuard.begin(player, horse);
+        return true;
     }
 
     static Vec3 landing(ServerPlayer player, TFCHorse horse) {

@@ -4,9 +4,12 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="tfcr_whistle"
-version="0.1.2"
+version="0.1.3"
 displayName="TFCR Bone Whistle"
 description="Call your own TFC horse with a bone whistle."
+
+[[mixins]]
+config="tfcr_whistle.mixins.json"
 
 [[dependencies.tfcr_whistle]]
 modId="minecraft"

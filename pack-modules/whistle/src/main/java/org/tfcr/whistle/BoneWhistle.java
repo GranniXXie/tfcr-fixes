@@ -53,6 +53,7 @@ public final class BoneWhistle {
         events.addListener(BoneWhistle::logout);
         events.addListener(BoneWhistle::dimension);
         events.addListener(WakeRequest::tick);
+        events.addListener(EventPriority.LOWEST, RecallGuard::expire);
         events.addListener(WakeRequest::stop);
     }
 
